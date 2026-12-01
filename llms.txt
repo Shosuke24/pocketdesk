@@ -1,0 +1,51 @@
+# PocketDesk
+
+> PocketDesk は、iPhone から、いつもの Mac をそのまま操作できるリモート操作アプリです。触った場所をクリック、なぞってスクロール。通信は端末ごとの鍵で暗号化され、ペアリングした機器とだけ、サーバーを通さずに直接つながります。家の Wi-Fi なら設定なしで、外出先からは無料の Tailscale を使ってつなげます。
+
+- 提供: kitto（きっと）のワーク事業 — https://kitto.company/
+- 構成: iPhone アプリ「PocketDesk」と、操作される Mac に入れる「PocketDesk Host」（Apple の公証済み・Developer ID）
+- 動作環境: iPhone は iOS 17 以降。操作される Mac（PocketDesk Host）は macOS 14 以降。Mac から別の Mac を操作する「PocketDesk for Mac」は macOS 15 以降
+- 料金: 1 日 30 分まで無料
+- 入手: iPhone 版は App Store（https://apps.apple.com/jp/app/id6835004414）。PocketDesk Host は公式サイトからダウンロード（https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip）
+- 公式サイト: https://pocketdesk.kitto.company/（日本語・英語）
+- お問い合わせ: GitHub の Issues（https://github.com/Shosuke24/pocketdesk/issues）、または pocketdesk@kitto.company
+
+## ページ
+
+- [トップ](https://pocketdesk.kitto.company/): はじめかた、操作のしかた、安全のしくみ、外出先から使う方法、動作環境
+- [サポート](https://pocketdesk.kitto.company/support.html): よくある質問（つながらない・画面が映らない・操作が届かない など）
+- [プライバシーポリシー](https://pocketdesk.kitto.company/privacy.html): 集める情報（なし）と通信のしくみ
+
+## はじめかた
+
+1. 操作したい Mac に PocketDesk Host を入れる（ダウンロードして zip を開き、「アプリケーション」フォルダに入れて開く。メニューバーにアイコンが出る）
+2. Mac の「システム設定」→「プライバシーとセキュリティ」で、「画面収録とシステムオーディオ録音」と「アクセシビリティ」の PocketDesk Host をオンにする
+3. メニューバーの PocketDesk →「新しい端末を追加…」で出る QR コードを、iPhone の PocketDesk で読み取ってペアリングする。次からは 1 タップでつながる
+
+## できること
+
+- 触った場所をクリック、1 本指でなぞればスクロール（慣性つき）、長押しで右クリックやドラッグ。カーソルで細かく動かしたいときはトラックパッドモード
+- Mac の文字の入力欄を触ると、iPhone のキーボードが自動で出る
+- つながらない理由（Mac がスリープした、Host が止まっている、別の Wi-Fi にいる、Tailscale がオフ など）と次にすることを表示し、Mac が戻れば自動でつなぎ直す
+- 外出先から: Mac と iPhone の両方に Tailscale を入れて同じアカウントでログインし、家の Wi-Fi で一度つなげば、外でも iPhone の Tailscale をオンにしてつなげる（Mac は電源を入れたまま、スリープさせない）
+
+## 安全のしくみ
+
+- Noise プロトコル（X25519・ChaCha20-Poly1305）で暗号化と相互認証。鍵は各機器のキーチェーンにだけ保存
+- 新しい端末は、Mac に出る QR コードか、両方に出る 6 桁の番号を Mac の前で確かめて許可したものだけ。いつでも取り消せる
+- 画面も操作も、機器どうしで直接やりとりする。PocketDesk のサーバーはなく、データを集めない（アカウント・広告・アクセス解析・行動の追跡はない）
+- 操作されている間は Mac の画面に表示が出て、その場で切断できる。iPhone 側は Face ID でロックできる
+
+## よくある質問
+
+- Mac につながりません — Mac で PocketDesk Host が動いているか（メニューバーにアイコンがあるか）、Mac がスリープしていないか、同じ Wi-Fi にいるかを確かめる。外出先からは Tailscale が必要。
+- 画面が映らない・真っ暗です — 「プライバシーとセキュリティ」→「画面収録とシステムオーディオ録音」で PocketDesk Host をオンにし、聞かれたら「終了して再度開く」を選ぶ。
+- 見えるのにクリックや文字入力が届きません — 「プライバシーとセキュリティ」→「アクセシビリティ」で PocketDesk Host をオンにする。
+- Mac を再起動したらつながらなくなりました — メニューバーの PocketDesk で「ログイン時に起動」をオンにしておく。
+- なくした端末からの接続を止めたい — Mac のメニューバーの PocketDesk で、その端末の許可を取り消す。すべての端末をまとめて止めるときは「セキュリティをリセット…」。
+- Windows の PC は操作できますか？ — 操作される側は Mac（PocketDesk Host・macOS 14 以降）です。
+- 無料で使えますか？ — 1 日 30 分まで無料で使えます。
+
+## English summary
+
+PocketDesk lets you control your Mac from your iPhone, just as if you were in front of it: tap to click, swipe to scroll, long-press for right-click or drag, with an optional trackpad mode. Install the free, notarized PocketDesk Host on the Mac (macOS 14 or later), allow Screen Recording and Accessibility, and pair your iPhone (iOS 17 or later) by scanning a QR code. Connections are encrypted and mutually authenticated with the Noise protocol (X25519, ChaCha20-Poly1305) using per-device keys, go directly between your own devices with no PocketDesk servers, and the developer collects no data. It works on your home Wi-Fi without setup; use the free Tailscale to connect from anywhere. Free for 30 minutes a day. iPhone app: https://apps.apple.com/jp/app/id6835004414 — Website: https://pocketdesk.kitto.company/ — Made by kitto (https://kitto.company/).
