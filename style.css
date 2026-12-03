@@ -48,6 +48,7 @@ header { display: flex; align-items: center; justify-content: space-between; pad
 .btn.primary { background: var(--cyan); color: #04121a; border-color: transparent; box-shadow: 0 0 28px rgba(34, 227, 255, 0.45); }
 .btn:hover { text-decoration: none; filter: brightness(1.08); }
 .btn.disabled { opacity: 0.55; pointer-events: none; }
+.cta-end { text-align: center; }
 .note { margin-top: 10px; font-size: 13px; color: var(--dim); }
 .shot { display: block; width: 100%; max-width: 980px; margin: 36px auto 0; border-radius: 22px; border: 1px solid var(--line);
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.55), 0 0 80px rgba(34, 227, 255, 0.12); }
