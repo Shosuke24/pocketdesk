@@ -20,10 +20,13 @@
     {
       "@type": "SoftwareApplication",
       "name": "PocketDesk",
-      "alternateName": "PocketDesk: Mac リモート操作",
-      "description": "iPhone から、いつもの Mac をそのまま操作できるリモート操作アプリ。触って押す、なぞってスクロール。通信は Noise プロトコルで端末ごとの鍵で暗号化され、ペアリングした機器とだけ、サーバーを通さず直接つながる。操作される Mac には無料の PocketDesk Host を入れる。外出先からは Tailscale で。",
+      "alternateName": [
+        "PocketDesk: リモートデスクトップ",
+        "PocketDesk: Remote Desktop"
+      ],
+      "description": "iPhone や別の Mac から、いつもの Mac をそのまま操作できるリモート操作アプリ。触って押す、なぞってスクロール。通信は Noise プロトコルで端末ごとの鍵で暗号化され、ペアリングした機器とだけ、サーバーを通さず直接つながる。操作する側は App Store の PocketDesk（iPhone 版・Mac 版）、操作される Mac には無料の PocketDesk Host（公式サイトから）を入れる。外出先からは Tailscale で。",
       "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "iOS 17 以降, macOS 14 以降（PocketDesk Host）",
+      "operatingSystem": "iOS 17 以降, macOS 12 以降（Mac 版）, macOS 14 以降（PocketDesk Host）",
       "image": "https://pocketdesk.kitto.company/img/icon.png",
       "screenshot": [
         "https://pocketdesk.kitto.company/img/hero-ja.jpg",
@@ -38,6 +41,7 @@
       },
       "downloadUrl": [
         "https://apps.apple.com/jp/app/id6835004414",
+        "https://apps.apple.com/jp/app/id6835004414?platform=mac",
         "https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip"
       ],
       "featureList": [
@@ -47,7 +51,8 @@
         "Noise プロトコル（X25519・ChaCha20-Poly1305）による端末ごとの暗号化と相互認証",
         "QR コードか 6 桁の番号を Mac の前で承認したペアリング",
         "サーバーを通らない直接の接続・データを集めない",
-        "Tailscale で外出先から接続"
+        "Tailscale で外出先から接続",
+        "Mac 版（Mac App Store）で別の Mac から操作"
       ],
       "inLanguage": [
         "ja",
@@ -99,7 +104,7 @@
       "about": {
         "@id": "https://pocketdesk.kitto.company/#app"
       },
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-05",
       "description": "iPhone や別の Mac から、あなたの Mac を操作するリモートアプリ。Control your Mac from your iPhone or another Mac.",
       "@type": "WebPage",
       "mainEntity": {
@@ -140,8 +145,8 @@
 
   <div class="hero">
     <h1><span class="grad" lang="ja">Mac を、ポケットに。</span><span class="grad" lang="en">Your Mac, in your pocket.</span></h1>
-    <p class="lead" lang="ja">iPhone から、いつもの Mac をそのまま操作。触って押す、なぞってスクロール。通信は端末ごとの鍵で暗号化され、ペアリングした機器とだけつながります。</p>
-    <p class="lead" lang="en">Control your Mac from your iPhone, just as if you were in front of it. Tap to click, swipe to scroll. Every connection is encrypted with per-device keys and only talks to devices you've paired.</p>
+    <p class="lead" lang="ja">iPhone や別の Mac から、いつもの Mac をそのまま操作。触って押す、なぞってスクロール。通信は端末ごとの鍵で暗号化され、ペアリングした機器とだけつながります。</p>
+    <p class="lead" lang="en">Control your Mac from your iPhone or another Mac, just as if you were in front of it. Tap to click, swipe to scroll. Every connection is encrypted with per-device keys and only talks to devices you've paired.</p>
     <div class="cta">
       <a class="btn primary" id="dl" href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip">
         <span lang="ja">Mac 用 PocketDesk Host をダウンロード</span><span lang="en">Download PocketDesk Host for Mac</span>
@@ -149,9 +154,12 @@
       <a class="btn" id="appstore" href="https://apps.apple.com/app/id6835004414">
         <span lang="ja">iPhone 版を App Store で入手</span><span lang="en">Get the iPhone app on the App Store</span>
       </a>
+      <a class="btn" id="macappstore" href="https://apps.apple.com/app/id6835004414?platform=mac">
+        <span lang="ja">Mac 版を Mac App Store で入手</span><span lang="en">Get the Mac app on the Mac App Store</span>
+      </a>
     </div>
-    <p class="note" lang="ja">Host は macOS 14 以降。Apple の公証済み（Developer ID）です。</p>
-    <p class="note" lang="en">PocketDesk Host requires macOS 14 or later and is notarized by Apple (Developer ID).</p>
+    <p class="note" lang="ja">操作される Mac に Host（無料・macOS 14 以降・Apple の公証済み）を、操作する iPhone や Mac に App Store の PocketDesk を入れます。</p>
+    <p class="note" lang="en">Put the free PocketDesk Host (macOS 14 or later, notarized by Apple) on the Mac you want to control, and the PocketDesk app from the App Store on the iPhone or Mac you control it from.</p>
     <img class="shot" src="img/hero-ja.jpg" alt="iPhone で Mac を操作している画面" lang="ja">
     <img class="shot" src="img/hero-en.jpg" alt="Controlling a Mac from an iPhone" lang="en">
   </div>
@@ -159,15 +167,28 @@
   <section id="setup">
     <h2 lang="ja">はじめかた</h2>
     <h2 lang="en">Getting started</h2>
+    <div class="grid" id="which">
+      <div class="card"><h3 lang="ja">操作される Mac</h3><h3 lang="en">The Mac you control</h3>
+        <p lang="ja"><b>PocketDesk Host</b>（無料・macOS 14 以降）。<a href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip">このサイト</a>（GitHub の <a href="https://github.com/Shosuke24/pocketdesk/releases/latest">Releases</a>）から入れます。</p>
+        <p lang="en"><b>PocketDesk Host</b> (free, macOS 14 or later). Download it <a href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip">here</a> (GitHub <a href="https://github.com/Shosuke24/pocketdesk/releases/latest">Releases</a>).</p></div>
+      <div class="card"><h3 lang="ja">操作する iPhone</h3><h3 lang="en">From your iPhone</h3>
+        <p lang="ja"><b>PocketDesk</b>（iOS 17 以降）。<a href="https://apps.apple.com/app/id6835004414">App Store</a> から入れます。</p>
+        <p lang="en"><b>PocketDesk</b> (iOS 17 or later) from the <a href="https://apps.apple.com/app/id6835004414">App Store</a>.</p></div>
+      <div class="card"><h3 lang="ja">操作する Mac</h3><h3 lang="en">From another Mac</h3>
+        <p lang="ja"><b>PocketDesk</b> の Mac 版（macOS 12 以降）。<a href="https://apps.apple.com/app/id6835004414?platform=mac">Mac App Store</a> から入れます。</p>
+        <p lang="en"><b>PocketDesk</b> for Mac (macOS 12 or later) from the <a href="https://apps.apple.com/app/id6835004414?platform=mac">Mac App Store</a>.</p></div>
+    </div>
+    <p class="note" lang="ja">Host は Mac 全体の操作を受け取るアプリで、App Store の決まり（サンドボックス）の中では作れないため、App Store の外で配っています。iPhone 版と Mac 版は App Store で 1 つのアプリです。</p>
+    <p class="note" lang="en">Host receives control of the whole Mac, which isn't possible inside the App Store sandbox, so it's distributed outside the App Store. The iPhone and Mac apps are one app on the App Store.</p>
     <ol class="steps" lang="ja">
       <li><b>操作したい Mac に PocketDesk Host を入れる</b><span>上のボタンでダウンロードし、zip を開いて「アプリケーション」フォルダに入れて開きます。メニューバーに PocketDesk のアイコンが出ます。</span></li>
       <li><b>Mac で 2 つの許可をオンにする</b><span>「システム設定」→「プライバシーとセキュリティ」で、「画面収録とシステムオーディオ録音」と「アクセシビリティ」の PocketDesk Host をオンにします（画面を送る・クリックや文字を届けるため）。</span></li>
-      <li><b>iPhone でペアリング</b><span>メニューバーの PocketDesk →「新しい端末を追加…」で出る QR コードを、iPhone の PocketDesk（<a href="https://apps.apple.com/app/id6835004414">App Store</a>）で読み取ります。次からは 1 タップでつながります。</span></li>
+      <li><b>iPhone か Mac でペアリング</b><span>メニューバーの PocketDesk →「新しい端末を追加…」を開きます。iPhone は、出てきた QR コードを PocketDesk（<a href="https://apps.apple.com/app/id6835004414">App Store</a>）で読み取ります。Mac から操作するときは、Mac 版の PocketDesk（<a href="https://apps.apple.com/app/id6835004414?platform=mac">Mac App Store</a>）で一覧に出たその Mac の「ペアリング」を押し、両方に出た 6 桁の番号を確かめてから、操作される Mac で「許可」します。次からは 1 回押すだけでつながります。</span></li>
     </ol>
     <ol class="steps" lang="en">
       <li><b>Install PocketDesk Host on the Mac you want to control</b><span>Download it above, unzip it, move it to your Applications folder and open it. A PocketDesk icon appears in the menu bar.</span></li>
       <li><b>Turn on two permissions on the Mac</b><span>In System Settings &gt; Privacy &amp; Security, turn on PocketDesk Host under "Screen &amp; System Audio Recording" and "Accessibility" (to send the screen and to deliver clicks and typing).</span></li>
-      <li><b>Pair your iPhone</b><span>Choose PocketDesk &gt; "Add New Device…" in the menu bar and scan the QR code with the PocketDesk app (<a href="https://apps.apple.com/app/id6835004414">App Store</a>). After that, connecting is one tap.</span></li>
+      <li><b>Pair your iPhone or Mac</b><span>Choose PocketDesk &gt; "Add New Device…" in the menu bar. On iPhone, scan the QR code with the PocketDesk app (<a href="https://apps.apple.com/app/id6835004414">App Store</a>). From another Mac, click "Pair" next to that Mac in PocketDesk for Mac (<a href="https://apps.apple.com/app/id6835004414?platform=mac">Mac App Store</a>), check that the 6-digit codes match, then click "Allow" on the Mac being controlled. After that, connecting is one click or tap.</span></li>
     </ol>
   </section>
 
@@ -237,28 +258,31 @@
     <h2 lang="ja">動作環境</h2>
     <h2 lang="en">Requirements</h2>
     <ul class="doc" lang="ja" style="padding-left:22px">
-      <li>iPhone：iOS 17 以降</li>
-      <li>操作される Mac（PocketDesk Host）：macOS 14 以降</li>
-      <li>Mac から操作する場合（PocketDesk for Mac）：macOS 15 以降</li>
+      <li>操作する iPhone（PocketDesk・App Store）：iOS 17 以降</li>
+      <li>操作する Mac（PocketDesk の Mac 版・Mac App Store）：macOS 12 以降</li>
+      <li>操作される Mac（PocketDesk Host）：macOS 14 以降。Mac 版から使うときは Host 1.0.1 以降</li>
     </ul>
     <ul class="doc" lang="en" style="padding-left:22px">
-      <li>iPhone: iOS 17 or later</li>
-      <li>Mac being controlled (PocketDesk Host): macOS 14 or later</li>
-      <li>Controlling from a Mac (PocketDesk for Mac): macOS 15 or later</li>
+      <li>Controlling from an iPhone (PocketDesk, App Store): iOS 17 or later</li>
+      <li>Controlling from a Mac (PocketDesk for Mac, Mac App Store): macOS 12 or later</li>
+      <li>Mac being controlled (PocketDesk Host): macOS 14 or later. Host 1.0.1 or later is needed for PocketDesk for Mac</li>
     </ul>
   </section>
 
   <section class="cta-end">
     <h2 lang="ja">はじめてみる</h2>
     <h2 lang="en">Get started</h2>
-    <p lang="ja">1 日 30 分まで無料。Mac に Host を入れて、iPhone でペアリングするだけです。</p>
-    <p lang="en">Free for 30 minutes a day. Install Host on your Mac and pair your iPhone.</p>
+    <p lang="ja">1 日 30 分まで無料。Mac に Host を入れて、iPhone か Mac でペアリングするだけです。</p>
+    <p lang="en">Free for 30 minutes a day. Install Host on your Mac and pair your iPhone or another Mac.</p>
     <div class="cta">
       <a class="btn primary" href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip">
         <span lang="ja">Mac 用 PocketDesk Host をダウンロード</span><span lang="en">Download PocketDesk Host for Mac</span>
       </a>
       <a class="btn" href="https://apps.apple.com/app/id6835004414">
         <span lang="ja">iPhone 版を App Store で入手</span><span lang="en">Get the iPhone app on the App Store</span>
+      </a>
+      <a class="btn" href="https://apps.apple.com/app/id6835004414?platform=mac">
+        <span lang="ja">Mac 版を Mac App Store で入手</span><span lang="en">Get the Mac app on the Mac App Store</span>
       </a>
     </div>
   </section>
@@ -267,7 +291,7 @@
     <nav>
       <a href="support.html"><span lang="ja">サポート</span><span lang="en">Support</span></a>
       <a href="privacy.html"><span lang="ja">プライバシーポリシー</span><span lang="en">Privacy Policy</span></a>
-      <a href="https://github.com/Shosuke24/pocketdesk/releases"><span lang="ja">リリース</span><span lang="en">Releases</span></a>
+      <a href="https://github.com/Shosuke24/pocketdesk/releases"><span lang="ja">Host のリリース</span><span lang="en">Host releases</span></a>
     </nav>
     <div>© 2026 PocketDesk</div>
   </footer>

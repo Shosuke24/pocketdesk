@@ -30,7 +30,7 @@
       "about": {
         "@id": "https://pocketdesk.kitto.company/#app"
       },
-      "dateModified": "2026-12-01",
+      "dateModified": "2026-12-05",
       "@type": "FAQPage",
       "mainEntity": [
         {
@@ -76,6 +76,24 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "Mac のメニューバーの PocketDesk で、その端末の許可を取り消してください。すべての端末をまとめて止めるときは「セキュリティをリセット…」を使います。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mac から別の Mac を操作できますか？",
+          "inLanguage": "ja",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "できます。操作する Mac に Mac 版の PocketDesk（Mac App Store・macOS 12 以降）を、操作される Mac に PocketDesk Host（1.0.1 以降）を入れます。Host のメニューバーの PocketDesk →「新しい端末を追加…」を開き、Mac 版で一覧に出たその Mac の「ペアリング」を押して、両方に出た 6 桁の番号を確かめてから、操作される Mac で「許可」してください。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "PocketDesk Host は App Store にありますか？",
+          "inLanguage": "ja",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ありません。Host は Mac 全体の操作を受け取るアプリで、App Store の決まり（サンドボックス）の中では作れないため、GitHub の Releases で配っています。Apple の公証済み（Developer ID）です。App Store にあるのは操作する側の PocketDesk で、iPhone 版と Mac 版は 1 つのアプリです。"
           }
         },
         {
@@ -134,6 +152,24 @@
         },
         {
           "@type": "Question",
+          "name": "Can I control a Mac from another Mac?",
+          "inLanguage": "en",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Install PocketDesk for Mac (Mac App Store, macOS 12 or later) on the Mac you control from, and PocketDesk Host (1.0.1 or later) on the Mac being controlled. Choose PocketDesk > \"Add New Device…\" in Host's menu bar, click \"Pair\" next to that Mac in PocketDesk for Mac, check that the 6-digit codes match, then click \"Allow\" on the Mac being controlled."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is PocketDesk Host on the App Store?",
+          "inLanguage": "en",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Host receives control of the whole Mac, which isn't possible inside the App Store sandbox, so it's distributed on GitHub Releases. It is notarized by Apple (Developer ID). The App Store has the PocketDesk app you control from; the iPhone and Mac versions are one app."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How do I uninstall PocketDesk Host?",
           "inLanguage": "en",
           "acceptedAnswer": {
@@ -178,6 +214,10 @@
       <p>PocketDesk Host は Mac にログインすると動き始めます。メニューバーの PocketDesk で「ログイン時に起動」をオンにしておくと安心です。</p></details>
     <details><summary>なくした端末からの接続を止めたい</summary>
       <p>Mac のメニューバーの PocketDesk で、その端末の許可を取り消してください。すべての端末をまとめて止めるときは「セキュリティをリセット…」を使います。</p></details>
+    <details><summary>Mac から別の Mac を操作できますか？</summary>
+      <p>できます。操作する Mac に Mac 版の PocketDesk（<a href="https://apps.apple.com/app/id6835004414?platform=mac">Mac App Store</a>・macOS 12 以降）を、操作される Mac に PocketDesk Host（1.0.1 以降）を入れます。Host のメニューバーの PocketDesk →「新しい端末を追加…」を開き、Mac 版で一覧に出たその Mac の「ペアリング」を押して、両方に出た 6 桁の番号を確かめてから、操作される Mac で「許可」してください。</p></details>
+    <details><summary>PocketDesk Host は App Store にありますか？</summary>
+      <p>ありません。Host は Mac 全体の操作を受け取るアプリで、App Store の決まり（サンドボックス）の中では作れないため、<a href="https://github.com/Shosuke24/pocketdesk/releases/latest">GitHub の Releases</a> で配っています。Apple の公証済み（Developer ID）です。App Store にあるのは操作する側の PocketDesk で、<a href="https://apps.apple.com/app/id6835004414">iPhone 版</a>と <a href="https://apps.apple.com/app/id6835004414?platform=mac">Mac 版</a>は 1 つのアプリです。</p></details>
     <details><summary>PocketDesk Host を削除するには</summary>
       <p>PocketDesk Host を終了し、「アプリケーション」フォルダからゴミ箱に入れてください。設定は <code>~/Library/Application Support/PocketDesk</code> にあります。</p></details>
 
@@ -200,6 +240,10 @@
       <p>PocketDesk Host starts when you log in to your Mac. Turn on "Open at Login" from the PocketDesk menu bar icon.</p></details>
     <details><summary>I lost a device. How do I block it?</summary>
       <p>From the PocketDesk menu bar icon on your Mac, remove that device's access. To block every device at once, use "Reset Security…".</p></details>
+    <details><summary>Can I control a Mac from another Mac?</summary>
+      <p>Yes. Install PocketDesk for Mac (<a href="https://apps.apple.com/app/id6835004414?platform=mac">Mac App Store</a>, macOS 12 or later) on the Mac you control from, and PocketDesk Host (1.0.1 or later) on the Mac being controlled. Choose PocketDesk &gt; "Add New Device…" in Host's menu bar, click "Pair" next to that Mac in PocketDesk for Mac, check that the 6-digit codes match, then click "Allow" on the Mac being controlled.</p></details>
+    <details><summary>Is PocketDesk Host on the App Store?</summary>
+      <p>No. Host receives control of the whole Mac, which isn't possible inside the App Store sandbox, so it's distributed on <a href="https://github.com/Shosuke24/pocketdesk/releases/latest">GitHub Releases</a>. It is notarized by Apple (Developer ID). The App Store has the PocketDesk app you control from; the <a href="https://apps.apple.com/app/id6835004414">iPhone</a> and <a href="https://apps.apple.com/app/id6835004414?platform=mac">Mac</a> versions are one app.</p></details>
     <details><summary>How do I uninstall PocketDesk Host?</summary>
       <p>Quit PocketDesk Host and move it from the Applications folder to the Trash. Its settings are in <code>~/Library/Application Support/PocketDesk</code>.</p></details>
 
