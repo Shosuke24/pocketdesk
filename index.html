@@ -24,7 +24,7 @@
         "PocketDesk: リモートデスクトップ",
         "PocketDesk: Remote Desktop"
       ],
-      "description": "iPhone や別の Mac から、いつもの Mac をそのまま操作できるリモート操作アプリ。触って押す、なぞってスクロール。通信は Noise プロトコルで端末ごとの鍵で暗号化され、ペアリングした機器とだけ、サーバーを通さず直接つながる。操作する側は App Store の PocketDesk（iPhone 版・Mac 版）、操作される Mac には無料の PocketDesk Host（公式サイトから）を入れる。外出先からは Tailscale で。",
+      "description": "iPhone や別の Mac から、いつもの Mac をそのまま操作できるリモート操作アプリ。触って押す、なぞってスクロール。通信は Noise プロトコルで端末ごとの鍵で暗号化され、ペアリングした機器とだけ、サーバーを通さず直接つながる。操作する側は App Store の PocketDesk（iPhone 版・Mac 版）、操作される Mac には PocketDesk Host（公式サイトから・1 日 30 分まで無料、買い切り 3,000 円で制限なし）を入れる。外出先からは Tailscale で。",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "iOS 17 以降, macOS 12 以降（Mac 版）, macOS 14 以降（PocketDesk Host）",
       "image": "https://pocketdesk.kitto.company/img/icon.png",
@@ -150,7 +150,13 @@
 <div class="wrap">
   <header>
     <a class="brand" href="./"><img src="img/icon.png" alt=""><span class="grad">PocketDesk</span></a>
-    <div class="langs"><button data-lang="ja">日本語</button> <button data-lang="en">English</button></div>
+    <div class="right">
+      <nav class="top">
+        <a class="toplink" href="#price"><span lang="ja">料金</span><span lang="en">Pricing</span></a>
+        <a class="pill" href="buy.html"><span lang="ja">制限なしを購入</span><span lang="en">Go Unlimited</span></a>
+      </nav>
+      <div class="langs"><button data-lang="ja">日本語</button> <button data-lang="en">English</button></div>
+    </div>
   </header>
 
   <div class="hero">
@@ -168,6 +174,8 @@
         <span lang="ja">Mac 版を Mac App Store で入手</span><span lang="en">Get the Mac app on the Mac App Store</span>
       </a>
     </div>
+    <a class="pricebar" href="#price" lang="ja"><span><b>アプリは無料</b></span><i></i><span>Mac の Host は <b>1 日 30 分まで無料</b></span><i></i><span>制限なしは <b>3,000 円</b>（買い切り）</span><em>料金を見る →</em></a>
+    <a class="pricebar" href="#price" lang="en"><span><b>Free apps</b></span><i></i><span>Host on your Mac: <b>free 30 min a day</b></span><i></i><span>Unlimited: <b>¥3,000</b> one-time</span><em>See pricing →</em></a>
     <p class="note" lang="ja">操作される Mac に Host（ダウンロードは無料・macOS 14 以降・Apple の公証済み）を、操作する iPhone や Mac に App Store の PocketDesk を入れます。</p>
     <p class="note" lang="en">Put PocketDesk Host (free download, macOS 14 or later, notarized by Apple) on the Mac you want to control, and the PocketDesk app from the App Store on the iPhone or Mac you control it from.</p>
     <img class="shot" src="img/hero-ja.jpg" alt="iPhone で Mac を操作している画面" lang="ja">
@@ -179,8 +187,8 @@
     <h2 lang="en">Getting started</h2>
     <div class="grid" id="which">
       <div class="card"><h3 lang="ja">操作される Mac</h3><h3 lang="en">The Mac you control</h3>
-        <p lang="ja"><b>PocketDesk Host</b>（ダウンロードは無料・1 日 30 分まで無料・macOS 14 以降）。<a href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip">このサイト</a>（GitHub の <a href="https://github.com/Shosuke24/pocketdesk/releases/latest">Releases</a>）から入れます。</p>
-        <p lang="en"><b>PocketDesk Host</b> (free download, free for 30 minutes a day, macOS 14 or later). Download it <a href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip">here</a> (GitHub <a href="https://github.com/Shosuke24/pocketdesk/releases/latest">Releases</a>).</p></div>
+        <p lang="ja"><b>PocketDesk Host</b>（ダウンロードは無料・1 日 30 分まで無料・macOS 14 以降）。<a href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip">このサイト</a>（GitHub の <a href="https://github.com/Shosuke24/pocketdesk/releases/latest">Releases</a>）から入れます。長く使うなら<a href="#price">制限なし（3,000 円）</a>。</p>
+        <p lang="en"><b>PocketDesk Host</b> (free download, free for 30 minutes a day, macOS 14 or later). Download it <a href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip">here</a> (GitHub <a href="https://github.com/Shosuke24/pocketdesk/releases/latest">Releases</a>). For longer use, <a href="#price">go Unlimited (¥3,000)</a>.</p></div>
       <div class="card"><h3 lang="ja">操作する iPhone</h3><h3 lang="en">From your iPhone</h3>
         <p lang="ja"><b>PocketDesk</b>（iOS 17 以降）。<a href="https://apps.apple.com/app/id6835004414">App Store</a> から入れます。</p>
         <p lang="en"><b>PocketDesk</b> (iOS 17 or later) from the <a href="https://apps.apple.com/app/id6835004414">App Store</a>.</p></div>
@@ -247,6 +255,52 @@
     </div>
   </section>
 
+  <section id="price">
+    <h2 lang="ja">料金</h2>
+    <h2 lang="en">Pricing</h2>
+    <p class="sub" lang="ja">iPhone・Mac のアプリは無料です。料金がかかるのは、操作される Mac の PocketDesk Host を <b>1 日 30 分より長く</b>使いたいときだけです。</p>
+    <p class="sub" lang="en">The iPhone and Mac apps are free. You only pay if you want to use PocketDesk Host on the Mac you control for <b>more than 30 minutes a day</b>.</p>
+    <div class="plans">
+      <div class="plan">
+        <div class="plan-name" lang="ja">無料</div><div class="plan-name" lang="en">Free</div>
+        <div class="price" lang="ja">0 円</div><div class="price" lang="en">¥0</div>
+        <ul class="checks" lang="ja">
+          <li><b>1 日 30 分まで</b>（その Mac につながっている時間の合計）</li>
+          <li>毎日 0 時に 30 分に戻ります</li>
+          <li>機能はすべて同じ。つなぐ端末は何台でも</li>
+          <li>アカウントの登録・カードは要りません</li>
+        </ul>
+        <ul class="checks" lang="en">
+          <li><b>Up to 30 minutes a day</b> (total time connected to that Mac)</li>
+          <li>Resets to 30 minutes every day at midnight</li>
+          <li>Every feature included. Pair as many devices as you like</li>
+          <li>No account or card needed</li>
+        </ul>
+        <a class="btn" href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip"><span lang="ja">Host をダウンロード</span><span lang="en">Download Host</span></a>
+      </div>
+      <div class="plan best">
+        <div class="badge"><span lang="ja">買い切り</span><span lang="en">One-time</span></div>
+        <div class="plan-name" lang="ja">制限なし</div><div class="plan-name" lang="en">Unlimited</div>
+        <div class="price" lang="ja">3,000 円<small>（税込）</small></div><div class="price" lang="en">¥3,000<small> (JPY)</small></div>
+        <ul class="checks" lang="ja">
+          <li><b>時間の制限なし</b>。何時間でも使えます</li>
+          <li>一度払えばおしまい。月額（サブスク）ではありません</li>
+          <li>キーを登録した Mac に、iPhone・Mac のどこからつないでも</li>
+          <li>カードや Apple Pay で購入。すぐにライセンスキーが出ます</li>
+        </ul>
+        <ul class="checks" lang="en">
+          <li><b>No time limit</b> — use it for hours</li>
+          <li>Pay once. Not a subscription</li>
+          <li>For the Mac you register the key on, from any iPhone or Mac</li>
+          <li>Pay by card or Apple Pay. Your license key appears right away</li>
+        </ul>
+        <a class="btn primary" href="buy.html"><span lang="ja">制限なしを購入する</span><span lang="en">Go Unlimited</span></a>
+      </div>
+    </div>
+    <p class="note" lang="ja">購入はこのサイトでだけできます（App Store のアプリの中では購入できません）。今日の無料の残りは、Mac のメニューバーの PocketDesk Host で見られます。</p>
+    <p class="note" lang="en">You can only buy Unlimited on this website (not inside the App Store apps). See today's remaining free time in PocketDesk Host in your Mac's menu bar.</p>
+  </section>
+
   <section id="away">
     <h2 lang="ja">外出先から使うには</h2>
     <h2 lang="en">Using it away from home</h2>
@@ -264,12 +318,6 @@
     </ol>
   </section>
 
-  <section id="price">
-    <h2 lang="ja">料金</h2>
-    <h2 lang="en">Pricing</h2>
-    <p lang="ja">アプリは無料です。操作される Mac の PocketDesk Host は、1 日 30 分まで無料で使えます。時間を気にせず使いたいときは、買い切りの「制限なし」（3,000 円）を<a href="buy.html">このサイト</a>で購入して、Host に登録します。登録した Mac には、iPhone・Mac のどこからつないでも制限なく使えます。</p>
-    <p lang="en">The apps are free. PocketDesk Host on the Mac you control is free for up to 30 minutes a day. For unlimited use, buy the one-time "Unlimited" license on <a href="buy.html">this website</a> (¥3,000) and register it in PocketDesk Host.</p>
-  </section>
 
   <section>
     <h2 lang="ja">動作環境</h2>
@@ -302,6 +350,8 @@
         <span lang="ja">Mac 版を Mac App Store で入手</span><span lang="en">Get the Mac app on the Mac App Store</span>
       </a>
     </div>
+    <p class="note" lang="ja">時間を気にせず使うなら <a href="buy.html">制限なし（3,000 円・買い切り）</a></p>
+    <p class="note" lang="en">Want no time limit? <a href="buy.html">Go Unlimited (¥3,000, one-time)</a></p>
   </section>
 
   <footer>
