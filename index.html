@@ -2,13 +2,21 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PocketDesk — Mac を、ポケットに。</title>
 <meta name="title-ja" content="PocketDesk — Mac を、ポケットに。">
 <meta name="title-en" content="PocketDesk — Your Mac, in your pocket.">
-<meta name="description" content="iPhone や別の Mac から、あなたの Mac を操作するリモートアプリ。Control your Mac from your iPhone or another Mac.">
+<meta name="description" content="iPhone や別の Mac から、あなたの Mac を操作するリモートアプリ。Tailscale を内蔵して、外出先からも。Control your Mac from your iPhone or another Mac, from anywhere.">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pocketdesk.kitto.company/">
+<meta property="og:title" content="PocketDesk — Mac を、ポケットに。">
+<meta property="og:description" content="iPhone や別の Mac から、いつもの Mac を。アプリは無料、Mac の Host は 1 日 30 分まで無料。">
 <link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+<noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 <!-- ai:start（AI・検索エンジン向けの情報: canonical・llms.txt・構造化データ） -->
 <link rel="canonical" href="https://pocketdesk.kitto.company/">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -24,29 +32,38 @@
         "PocketDesk: リモートデスクトップ",
         "PocketDesk: Remote Desktop"
       ],
-      "description": "iPhone や別の Mac から、いつもの Mac をそのまま操作できるリモート操作アプリ。触って押す、なぞってスクロール。通信は Noise プロトコルで端末ごとの鍵で暗号化され、ペアリングした機器とだけ、サーバーを通さず直接つながる。操作する側は App Store の PocketDesk（iPhone 版・Mac 版）、操作される Mac には PocketDesk Host（公式サイトから・1 日 30 分まで無料、買い切り 3,000 円で制限なし）を入れる。外出先からは Tailscale で。",
+      "description": "iPhone や別の Mac から、いつもの Mac をそのまま操作できるリモート操作アプリ。触って押す、なぞってスクロール。通信は Noise プロトコルで端末ごとの鍵で暗号化され、ペアリングした機器とだけ直接つながる。Tailscale を内蔵していて、Mac の Host とアプリで Tailscale にログインすれば外出先からもつながる（Tailscale のアプリやルーターの設定は不要）。操作する側は App Store の PocketDesk（iPhone 版・Mac 版・無料）、操作される Mac には PocketDesk Host（公式サイトから・1 日 30 分まで無料。年額 1,500 円か買い切り 3,000 円で制限なし）。",
       "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "iOS 17 以降, macOS 12 以降（Mac 版）, macOS 14 以降（PocketDesk Host）",
+      "operatingSystem": "iOS 17 以降, macOS 12 以降（Mac 版。外出先からの接続は macOS 13 以降）, macOS 14 以降（PocketDesk Host）",
       "image": "https://pocketdesk.kitto.company/img/icon.png",
       "screenshot": [
-        "https://pocketdesk.kitto.company/img/hero-ja.jpg",
-        "https://pocketdesk.kitto.company/img/touch-ja.jpg",
-        "https://pocketdesk.kitto.company/img/why-ja.jpg"
+        "https://pocketdesk.kitto.company/img/home/remote-ja.jpg",
+        "https://pocketdesk.kitto.company/img/home/asleep-ja.jpg",
+        "https://pocketdesk.kitto.company/img/home/mac-ja.jpg"
       ],
       "offers": [
         {
           "@type": "Offer",
+          "name": "無料",
           "price": "0",
           "priceCurrency": "JPY",
           "description": "アプリは無料。操作される Mac の PocketDesk Host は 1 日 30 分まで無料"
         },
         {
           "@type": "Offer",
-          "name": "PocketDesk Host 制限なし",
+          "name": "PocketDesk Host 年額プラン",
+          "price": "1500",
+          "priceCurrency": "JPY",
+          "url": "https://pocketdesk.kitto.company/buy.html",
+          "description": "1 年ごとの自動更新（英語圏の価格は 10 米ドル）。いつでも解約でき、次の更新日から請求されない。時間の制限がなくなる"
+        },
+        {
+          "@type": "Offer",
+          "name": "PocketDesk Host 制限なし（買い切り）",
           "price": "3000",
           "priceCurrency": "JPY",
           "url": "https://pocketdesk.kitto.company/buy.html",
-          "description": "買い切り。登録した Mac の時間の制限がなくなる"
+          "description": "一度だけの支払い（英語圏の価格は 20 米ドル）。登録した Mac の時間の制限がなくなる"
         }
       ],
       "downloadUrl": [
@@ -58,10 +75,10 @@
         "触った場所をクリック・なぞってスクロール・長押しで右クリックやドラッグ・トラックパッドモード",
         "Mac の入力欄を触るとキーボードが出る",
         "つながらない理由の表示と自動の再接続",
+        "Tailscale を内蔵。Host とアプリで Tailscale にログインするだけで外出先から接続",
         "Noise プロトコル（X25519・ChaCha20-Poly1305）による端末ごとの暗号化と相互認証",
         "QR コードか 6 桁の番号を Mac の前で承認したペアリング",
-        "サーバーを通らない直接の接続・データを集めない",
-        "Tailscale で外出先から接続",
+        "PocketDesk のサーバーを通らない接続・データを集めない",
         "Mac 版（Mac App Store）で別の Mac から操作"
       ],
       "inLanguage": [
@@ -114,7 +131,7 @@
       "about": {
         "@id": "https://pocketdesk.kitto.company/#app"
       },
-      "dateModified": "2026-12-05",
+      "dateModified": "2026-12-10",
       "description": "iPhone や別の Mac から、あなたの Mac を操作するリモートアプリ。Control your Mac from your iPhone or another Mac.",
       "@type": "WebPage",
       "mainEntity": {
@@ -147,224 +164,272 @@
 </script>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="brand" href="./"><img src="img/icon.png" alt=""><span class="grad">PocketDesk</span></a>
-    <div class="right">
-      <nav class="top">
-        <a class="toplink" href="#price"><span lang="ja">料金</span><span lang="en">Pricing</span></a>
-        <a class="pill" href="buy.html"><span lang="ja">制限なしを購入</span><span lang="en">Go Unlimited</span></a>
-      </nav>
-      <div class="langs"><button data-lang="ja">日本語</button> <button data-lang="en">English</button></div>
+<a class="skip" href="#main"><span lang="ja">本文へ</span><span lang="en">Skip to content</span></a>
+
+<nav class="site-nav" aria-label="PocketDesk">
+  <div class="in">
+    <a class="brand" href="./"><img src="img/icon.png" alt=""><span>PocketDesk</span></a>
+    <div class="nav-right">
+      <a class="nav-link" href="./#price"><span lang="ja">料金</span><span lang="en">Pricing</span></a>
+      <a class="nav-link" href="support.html"><span lang="ja">サポート</span><span lang="en">Support</span></a>
+      <span class="langs"><button data-lang="ja">日本語</button><button data-lang="en">English</button></span>
+      <a class="pill" href="buy.html"><span lang="ja">購入</span><span lang="en">Buy</span></a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+  <!-- 表紙 -->
+  <header class="hero">
+    <div class="in">
+      <h1 class="reveal"><span lang="ja">Mac を、<br>ポケットに。</span><span lang="en">Your Mac,<br>in your pocket.</span></h1>
+      <p class="lede reveal" lang="ja">iPhone や別の Mac から、いつもの Mac を。</p>
+      <p class="lede reveal" lang="en">Use your Mac from your iPhone or another Mac.</p>
+      <div class="cta reveal">
+        <a class="btn primary" id="dl" href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip"><span lang="ja">Mac 用 Host をダウンロード</span><span lang="en">Download Host for Mac</span></a>
+        <a class="btn" id="appstore" href="https://apps.apple.com/app/id6835004414"><span lang="ja">App Store で入手</span><span lang="en">Get it on the App Store</span></a>
+      </div>
+      <p class="fine reveal"><a href="#price"><span lang="ja">アプリは無料<i></i>Host は 1 日 30 分まで無料</span><span lang="en">Free apps<i></i>Host is free for 30 minutes a day</span></a></p>
+    </div>
+    <div class="stage">
+      <div class="dev phone land tilt">
+        <div class="screen">
+          <img lang="ja" src="img/home/remote-ja.jpg" width="1800" height="828" alt="iPhone で Mac を操作している画面">
+          <img lang="en" src="img/home/remote-en.jpg" width="1800" height="828" alt="Controlling a Mac from an iPhone">
+          <span class="tap" style="left:22%;top:40%" aria-hidden="true"></span>
+        </div>
+      </div>
     </div>
   </header>
 
-  <div class="hero">
-    <h1><span class="grad" lang="ja">Mac を、ポケットに。</span><span class="grad" lang="en">Your Mac, in your pocket.</span></h1>
-    <p class="lead" lang="ja">iPhone や別の Mac から、いつもの Mac をそのまま操作。触って押す、なぞってスクロール。通信は端末ごとの鍵で暗号化され、ペアリングした機器とだけつながります。</p>
-    <p class="lead" lang="en">Control your Mac from your iPhone or another Mac, just as if you were in front of it. Tap to click, swipe to scroll. Every connection is encrypted with per-device keys and only talks to devices you've paired.</p>
-    <div class="cta">
-      <a class="btn primary" id="dl" href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip">
-        <span lang="ja">Mac 用 PocketDesk Host をダウンロード</span><span lang="en">Download PocketDesk Host for Mac</span>
-      </a>
-      <a class="btn" id="appstore" href="https://apps.apple.com/app/id6835004414">
-        <span lang="ja">iPhone 版を App Store で入手</span><span lang="en">Get the iPhone app on the App Store</span>
-      </a>
-      <a class="btn" id="macappstore" href="https://apps.apple.com/app/id6835004414?platform=mac">
-        <span lang="ja">Mac 版を Mac App Store で入手</span><span lang="en">Get the Mac app on the Mac App Store</span>
-      </a>
+  <!-- しくみ -->
+  <section class="s white" id="how">
+    <div class="in center">
+      <h2 class="reveal"><span lang="ja">あいだに、何も置かない。</span><span lang="en">Nothing in between.</span></h2>
+      <p class="lede reveal" lang="ja">画面とタッチは、暗号化されて、あなたの機器どうしを直接行き来します。</p>
+      <p class="lede reveal" lang="en">Your screen and touches travel encrypted, straight between your own devices.</p>
+      <div class="flow reveal">
+        <div class="node">
+          <span class="icon"><svg class="neon" viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="6" width="18" height="36" rx="4"/><path d="M21 10h6"/></svg></span>
+          <b lang="ja">iPhone・Mac</b><b lang="en">iPhone or Mac</b>
+          <small>PocketDesk</small>
+        </div>
+        <div class="wire"><i></i><i></i>
+          <span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+          <span class="tag" lang="ja">端末ごとの鍵で暗号化</span><span class="tag" lang="en">Per-device encryption</span>
+        </div>
+        <div class="node">
+          <span class="icon"><svg class="neon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="24" rx="3"/><path class="p" d="M18 40h12M24 33v7"/></svg></span>
+          <b lang="ja">あなたの Mac</b><b lang="en">Your Mac</b>
+          <small>PocketDesk Host</small>
+        </div>
+      </div>
+      <p class="fine reveal"><span lang="ja">PocketDesk のサーバーなし<i></i>アカウントなし<i></i>データを集めない</span><span lang="en">No PocketDesk servers<i></i>No account<i></i>No data collected</span></p>
     </div>
-    <a class="pricebar" href="#price" lang="ja"><span><b>アプリは無料</b></span><i></i><span>Mac の Host は <b>1 日 30 分まで無料</b></span><i></i><span>制限なしは <b>3,000 円</b>（買い切り）</span><em>料金を見る →</em></a>
-    <a class="pricebar" href="#price" lang="en"><span><b>Free apps</b></span><i></i><span>Host on your Mac: <b>free 30 min a day</b></span><i></i><span>Unlimited: <b>¥3,000</b> one-time</span><em>See pricing →</em></a>
-    <p class="note" lang="ja">操作される Mac に Host（ダウンロードは無料・macOS 14 以降・Apple の公証済み）を、操作する iPhone や Mac に App Store の PocketDesk を入れます。</p>
-    <p class="note" lang="en">Put PocketDesk Host (free download, macOS 14 or later, notarized by Apple) on the Mac you want to control, and the PocketDesk app from the App Store on the iPhone or Mac you control it from.</p>
-    <img class="shot" src="img/hero-ja.jpg" alt="iPhone で Mac を操作している画面" lang="ja">
-    <img class="shot" src="img/hero-en.jpg" alt="Controlling a Mac from an iPhone" lang="en">
+  </section>
+
+  <!-- 見どころ -->
+  <section class="s light" id="highlights">
+    <div class="in">
+      <h2 class="reveal"><span lang="ja">見どころ。</span><span lang="en">The highlights.</span></h2>
+      <div class="bento">
+        <a class="tile w4 reveal" href="#touch">
+          <h3 lang="ja">触れるだけで。</h3><h3 lang="en">Just touch.</h3>
+          <p lang="ja">触った場所をクリック、なぞってスクロール。</p><p lang="en">Tap to click. Swipe to scroll.</p>
+          <div class="art"><div class="dev phone land" style="width:min(100%,520px)"><div class="screen">
+            <img lang="ja" src="img/home/remote-ja.jpg" width="1800" height="828" alt="" loading="lazy">
+            <img lang="en" src="img/home/remote-en.jpg" width="1800" height="828" alt="" loading="lazy">
+          </div></div></div>
+          <span class="go" aria-hidden="true"></span>
+        </a>
+        <a class="tile reveal" href="support.html">
+          <h3 lang="ja">理由まで、わかる。</h3><h3 lang="en">Know why.</h3>
+          <p lang="ja">つながらないときは、直し方も。</p><p lang="en">If it can't connect, it tells you how to fix it.</p>
+          <div class="art"><div class="dev phone port" style="width:min(46%,140px)"><div class="screen">
+            <img lang="ja" src="img/home/asleep-ja.jpg" width="660" height="1434" alt="" loading="lazy">
+            <img lang="en" src="img/home/asleep-en.jpg" width="660" height="1434" alt="" loading="lazy">
+          </div></div></div>
+          <span class="go" aria-hidden="true"></span>
+        </a>
+        <a class="tile reveal" href="#start">
+          <h3 lang="ja">別の Mac からも。</h3><h3 lang="en">From another Mac.</h3>
+          <p lang="ja">Mac 版も無料。</p><p lang="en">The Mac app is free too.</p>
+          <div class="art"><div class="laptop" style="width:min(96%,300px)">
+            <div class="lid"><img lang="ja" src="img/home/mac-ja.jpg" width="1800" height="1153" alt="" loading="lazy"><img lang="en" src="img/home/mac-en.jpg" width="1800" height="1153" alt="" loading="lazy"></div>
+            <div class="base"></div>
+          </div></div>
+          <span class="go" aria-hidden="true"></span>
+        </a>
+        <a class="tile reveal" href="#anywhere">
+          <h3 lang="ja">どこからでも。</h3><h3 lang="en">From anywhere.</h3>
+          <p lang="ja">Tailscale を内蔵。</p><p lang="en">Tailscale built in.</p>
+          <div class="art"><div class="chip"><svg class="neon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="19"/><path d="M13 32h38M32 13c-6 6-8 12-8 19s2 13 8 19M32 13c6 6 8 12 8 19s-2 13-8 19"/><circle class="fp" cx="47" cy="19" r="3.5"/></svg></div></div>
+          <span class="go" aria-hidden="true"></span>
+        </a>
+        <a class="tile reveal" href="#privacy">
+          <h3 lang="ja">あなたの機器どうしで。</h3><h3 lang="en">Just your devices.</h3>
+          <p lang="ja">端末ごとの鍵で暗号化。</p><p lang="en">Encrypted with per-device keys.</p>
+          <div class="art"><div class="chip"><svg class="neon" viewBox="0 0 64 64" aria-hidden="true"><rect x="16" y="28" width="32" height="24" rx="5"/><path d="M22 28v-6a10 10 0 0 1 20 0v6"/><path class="p" d="M32 37v6"/></svg></div></div>
+          <span class="go" aria-hidden="true"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- タッチ -->
+  <section class="s white" id="touch">
+    <div class="in center">
+      <h2 class="reveal"><span lang="ja">触れるだけで。<span class="mute">Mac が、そのまま動く。</span></span><span lang="en">Just touch. <span class="mute">Your Mac follows.</span></span></h2>
+      <p class="lede reveal" lang="ja">iPad と同じ感覚で。入力欄を触れば、キーボードが出ます。</p>
+      <p class="lede reveal" lang="en">It works like an iPad. Tap a text field and the keyboard appears.</p>
+      <div class="gest">
+        <div class="g reveal"><svg class="neon" viewBox="0 0 84 84" aria-hidden="true"><circle class="pulse" cx="42" cy="42" r="14"/><circle class="f" cx="42" cy="42" r="7"/></svg>
+          <b lang="ja">タップ</b><b lang="en">Tap</b><span lang="ja">クリック</span><span lang="en">Click</span></div>
+        <div class="g reveal"><svg class="neon" viewBox="0 0 84 84" aria-hidden="true"><path d="M42 46V20m-7 7 7-7 7 7"/><circle class="f" cx="42" cy="58" r="7"/></svg>
+          <b lang="ja">なぞる</b><b lang="en">Swipe</b><span lang="ja">スクロール</span><span lang="en">Scroll</span></div>
+        <div class="g reveal"><svg class="neon" viewBox="0 0 84 84" aria-hidden="true"><path class="p" d="M42 26a16 16 0 1 1-16 16"/><circle class="fp" cx="42" cy="42" r="7"/></svg>
+          <b lang="ja">長押し</b><b lang="en">Long-press</b><span lang="ja">右クリック・ドラッグ</span><span lang="en">Right-click, drag</span></div>
+        <div class="g reveal"><svg class="neon" viewBox="0 0 84 84" aria-hidden="true"><path d="M24 60l-7 7m0-8v8h8M60 24l7-7m-8 0h8v8"/><circle class="f" cx="31" cy="53" r="6"/><circle class="f" cx="53" cy="31" r="6"/></svg>
+          <b lang="ja">ピンチ</b><b lang="en">Pinch</b><span lang="ja">拡大・縮小</span><span lang="en">Zoom</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- どこからでも -->
+  <section class="s dark" id="anywhere">
+    <div class="in center">
+      <h2 class="reveal"><span lang="ja">どこからでも。<span class="mute">Tailscale を内蔵。</span></span><span lang="en">From anywhere. <span class="mute">Tailscale built in.</span></span></h2>
+      <p class="lede reveal" lang="ja">Mac の Host とアプリで、Tailscale にログインするだけ。Tailscale のアプリも、ルーターの設定も要りません。</p>
+      <p class="lede reveal" lang="en">Sign in to Tailscale in Host on your Mac and in the app. No Tailscale app, no router setup.</p>
+      <div class="flow reveal">
+        <div class="node">
+          <span class="icon"><svg class="neon" viewBox="0 0 48 48" aria-hidden="true"><rect x="15" y="6" width="18" height="36" rx="4"/><path class="p" d="M21 10h6"/></svg></span>
+          <b lang="ja">外出先</b><b lang="en">Away</b>
+          <small lang="ja">iPhone・Mac</small><small lang="en">iPhone or Mac</small>
+        </div>
+        <div class="wire dash"><i></i><i></i>
+          <span class="tag">Tailscale</span>
+        </div>
+        <div class="node">
+          <span class="icon"><svg class="neon" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 22 24 9l16 13"/><path d="M12 19v20h24V19"/><rect class="p" x="18" y="25" width="12" height="8" rx="1.5"/></svg></span>
+          <b lang="ja">家の Mac</b><b lang="en">Mac at home</b>
+          <small>PocketDesk Host</small>
+        </div>
+      </div>
+      <p class="fine reveal" lang="ja">Tailscale のアカウントが要ります（無料の Personal プランは個人の利用向け）。中身は PocketDesk の暗号のままです。Tailscale は Tailscale Inc. の商標で、PocketDesk は Tailscale Inc. と提携していません。</p>
+      <p class="fine reveal" lang="en">You need a Tailscale account (the free Personal plan is for personal use). Everything stays sealed by PocketDesk's own encryption. Tailscale is a trademark of Tailscale Inc. PocketDesk is not affiliated with Tailscale Inc.</p>
+    </div>
+  </section>
+
+  <!-- プライバシー -->
+  <section class="s white" id="privacy">
+    <div class="in center">
+      <h2 class="reveal"><span lang="ja">鍵は、あなたの機器の中に。</span><span lang="en">Keys stay on your devices.</span></h2>
+      <p class="lede reveal" lang="ja">新しい端末は、Mac の前で許可したものだけ。つなぐたびに新しい鍵で暗号化します。</p>
+      <p class="lede reveal" lang="en">Only devices approved at the Mac can connect. Every connection gets fresh keys.</p>
+      <ol class="chain">
+        <li class="reveal"><span class="icon"><svg class="neon" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><rect x="28" y="8" width="12" height="12" rx="2"/><rect x="8" y="28" width="12" height="12" rx="2"/><path class="p" d="M28 28h4v4h-4zM36 36h4v4h-4zM28 38v2M38 28h2"/></svg></span>
+          <b lang="ja">Mac の前で許可</b><b lang="en">Approve at the Mac</b>
+          <span lang="ja">QR コードか 6 桁の番号で。</span><span lang="en">With a QR code or a 6-digit code.</span></li>
+        <li class="reveal"><span class="icon"><svg class="neon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="24" r="7"/><path d="M23 24h18M35 24v6M40 24v4"/></svg></span>
+          <b lang="ja">鍵はキーチェーンに</b><b lang="en">Keys in the Keychain</b>
+          <span lang="ja">機器の外には出ません。</span><span lang="en">They never leave the device.</span></li>
+        <li class="reveal"><span class="icon"><svg class="neon" viewBox="0 0 48 48" aria-hidden="true"><path d="M38 20a14 14 0 0 0-26-4M10 28a14 14 0 0 0 26 4"/><path d="M12 9v7h7M36 39v-7h-7"/><circle class="fp" cx="24" cy="24" r="3.5"/></svg></span>
+          <b lang="ja">毎回、新しい鍵</b><b lang="en">Fresh keys</b>
+          <span lang="ja">過去の通信は、あとから読めません。</span><span lang="en">Past sessions stay sealed.</span></li>
+      </ol>
+      <a class="more-link reveal" href="privacy.html"><span lang="ja">プライバシーポリシー ›</span><span lang="en">Privacy Policy ›</span></a>
+    </div>
+  </section>
+
+  <!-- 料金 -->
+  <section class="s light" id="price">
+    <div class="in center">
+      <h2 class="reveal"><span lang="ja">料金。<span class="mute">アプリは無料。</span></span><span lang="en">Pricing. <span class="mute">The apps are free.</span></span></h2>
+      <p class="lede reveal" lang="ja">料金がかかるのは、操作される Mac の Host を 1 日 30 分より長く使うときだけ。</p>
+      <p class="lede reveal" lang="en">You only pay to use Host on your Mac for more than 30 minutes a day.</p>
+      <div class="plans">
+        <div class="plan reveal">
+          <h3 lang="ja">無料</h3><h3 lang="en">Free</h3>
+          <div class="price" lang="ja">0 円</div><div class="price" lang="en">$0</div>
+          <ul lang="ja"><li>Host は 1 日 30 分まで</li><li>機能はすべて同じ</li></ul>
+          <ul lang="en"><li>Host for 30 minutes a day</li><li>Every feature</li></ul>
+          <a class="btn" href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip"><span lang="ja">Host をダウンロード</span><span lang="en">Download Host</span></a>
+        </div>
+        <div class="plan paid reveal">
+          <h3 lang="ja">年額</h3><h3 lang="en">Yearly</h3>
+          <div class="price" lang="ja">1,500 円<small>/ 年</small></div><div class="price" lang="en">$10<small>/ year</small></div>
+          <ul lang="ja"><li>時間の制限なし</li><li>自動更新・いつでも解約</li></ul>
+          <ul lang="en"><li>No time limit</li><li>Renews yearly, cancel anytime</li></ul>
+          <a class="btn primary" href="buy.html#yearly"><span lang="ja">年額で購入</span><span lang="en">Buy yearly</span></a>
+        </div>
+        <div class="plan paid reveal">
+          <h3 lang="ja">買い切り</h3><h3 lang="en">Lifetime</h3>
+          <div class="price" lang="ja">3,000 円</div><div class="price" lang="en">$20</div>
+          <ul lang="ja"><li>時間の制限なし</li><li>一度払えば、ずっと</li></ul>
+          <ul lang="en"><li>No time limit</li><li>Pay once, keep it</li></ul>
+          <a class="btn primary" href="buy.html#lifetime"><span lang="ja">買い切りで購入</span><span lang="en">Buy lifetime</span></a>
+        </div>
+      </div>
+      <p class="fine reveal" lang="ja">購入はこのサイトだけ（App Store のアプリの中では買えません）。キーは操作される Mac の Host に登録します。</p>
+      <p class="fine reveal" lang="en">Buy on this website only (not inside the App Store apps). You register the key in Host on your Mac.</p>
+    </div>
+  </section>
+
+  <!-- はじめかた -->
+  <section class="s white" id="start">
+    <div class="in center">
+      <h2 class="reveal"><span lang="ja">はじめかた。<span class="mute">3 つの手順で。</span></span><span lang="en">Get started. <span class="mute">Three steps.</span></span></h2>
+      <ol class="chain">
+        <li class="reveal"><span class="icon"><svg class="neon" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8v22m0 0 8-8m-8 8-8-8"/><path class="p" d="M10 38h28"/></svg></span>
+          <b lang="ja">Mac に Host を入れる</b><b lang="en">Install Host on your Mac</b>
+          <span lang="ja">操作される Mac に。</span><span lang="en">On the Mac you want to control.</span>
+          <span class="btns"><a class="btn primary sm" href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip"><span lang="ja">ダウンロード</span><span lang="en">Download</span></a></span></li>
+        <li class="reveal"><span class="icon"><svg class="neon" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="12" rx="6"/><circle class="f" cx="34" cy="16" r="3.5"/><rect x="8" y="27" width="32" height="12" rx="6"/><circle class="fp" cx="34" cy="33" r="3.5"/></svg></span>
+          <b lang="ja">2 つの許可をオンに</b><b lang="en">Turn on two permissions</b>
+          <span lang="ja">画面収録とアクセシビリティ。</span><span lang="en">Screen Recording and Accessibility.</span></li>
+        <li class="reveal"><span class="icon"><svg class="neon" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><rect x="28" y="8" width="12" height="12" rx="2"/><rect x="8" y="28" width="12" height="12" rx="2"/><path class="p" d="M28 28h4v4h-4zM36 36h4v4h-4zM28 38v2M38 28h2"/></svg></span>
+          <b lang="ja">ペアリング</b><b lang="en">Pair</b>
+          <span lang="ja">iPhone で QR を読むか、Mac 版で 6 桁の番号を確かめる。</span><span lang="en">Scan the QR code on iPhone, or check the 6-digit code on the Mac app.</span>
+          <span class="btns"><a class="btn sm" href="https://apps.apple.com/app/id6835004414"><span lang="ja">iPhone 版</span><span lang="en">iPhone</span></a><a class="btn sm" href="https://apps.apple.com/app/id6835004414?platform=mac"><span lang="ja">Mac 版</span><span lang="en">Mac</span></a></span></li>
+      </ol>
+      <div class="req reveal">
+        <div><small lang="ja">操作する iPhone</small><small lang="en">Control from iPhone</small><b>PocketDesk</b><span lang="ja">iOS 17 以降</span><span lang="en">iOS 17 or later</span></div>
+        <div><small lang="ja">操作する Mac</small><small lang="en">Control from a Mac</small><b lang="ja">PocketDesk（Mac 版）</b><b lang="en">PocketDesk for Mac</b><span lang="ja">macOS 12 以降（外出先からは 13 以降）</span><span lang="en">macOS 12 or later (13 or later from away)</span></div>
+        <div><small lang="ja">操作される Mac</small><small lang="en">The Mac you control</small><b>PocketDesk Host</b><span lang="ja">macOS 14 以降・最新版を</span><span lang="en">macOS 14 or later, kept up to date</span></div>
+      </div>
+      <p class="fine reveal" lang="ja">Host は Mac 全体の操作を受け取るため App Store の外（<a href="https://github.com/Shosuke24/pocketdesk/releases/latest">GitHub</a>）で配っています。Apple の公証済みです。</p>
+      <p class="fine reveal" lang="en">Host controls the whole Mac, so it's distributed outside the App Store (<a href="https://github.com/Shosuke24/pocketdesk/releases/latest">GitHub</a>), notarized by Apple.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <div class="foot-cols">
+      <div>
+        <h4>PocketDesk</h4>
+        <a href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip"><span lang="ja">Mac 用 Host をダウンロード</span><span lang="en">Download Host for Mac</span></a>
+        <a href="https://apps.apple.com/app/id6835004414"><span lang="ja">iPhone 版（App Store）</span><span lang="en">iPhone app (App Store)</span></a>
+        <a href="https://apps.apple.com/app/id6835004414?platform=mac"><span lang="ja">Mac 版（Mac App Store）</span><span lang="en">Mac app (Mac App Store)</span></a>
+        <a href="buy.html"><span lang="ja">購入</span><span lang="en">Buy</span></a>
+      </div>
+      <div>
+        <h4 lang="ja">サポート</h4><h4 lang="en">Support</h4>
+        <a href="support.html"><span lang="ja">サポート・よくある質問</span><span lang="en">Support &amp; FAQ</span></a>
+        <a href="https://github.com/Shosuke24/pocketdesk/releases"><span lang="ja">Host のリリース</span><span lang="en">Host releases</span></a>
+        <a href="privacy.html"><span lang="ja">プライバシーポリシー</span><span lang="en">Privacy Policy</span></a>
+        <a href="licenses.txt"><span lang="ja">オープンソースのライセンス</span><span lang="en">Open Source Licenses</span></a>
+        <a href="tokushoho.html" lang="ja">特定商取引法に基づく表記</a>
+      </div>
+    </div>
+    <div class="foot-base">© 2026 PocketDesk</div>
   </div>
+</footer>
 
-  <section id="setup">
-    <h2 lang="ja">はじめかた</h2>
-    <h2 lang="en">Getting started</h2>
-    <div class="grid" id="which">
-      <div class="card"><h3 lang="ja">操作される Mac</h3><h3 lang="en">The Mac you control</h3>
-        <p lang="ja"><b>PocketDesk Host</b>（ダウンロードは無料・1 日 30 分まで無料・macOS 14 以降）。<a href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip">このサイト</a>（GitHub の <a href="https://github.com/Shosuke24/pocketdesk/releases/latest">Releases</a>）から入れます。長く使うなら<a href="#price">制限なし（3,000 円）</a>。</p>
-        <p lang="en"><b>PocketDesk Host</b> (free download, free for 30 minutes a day, macOS 14 or later). Download it <a href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip">here</a> (GitHub <a href="https://github.com/Shosuke24/pocketdesk/releases/latest">Releases</a>). For longer use, <a href="#price">go Unlimited (¥3,000)</a>.</p></div>
-      <div class="card"><h3 lang="ja">操作する iPhone</h3><h3 lang="en">From your iPhone</h3>
-        <p lang="ja"><b>PocketDesk</b>（iOS 17 以降）。<a href="https://apps.apple.com/app/id6835004414">App Store</a> から入れます。</p>
-        <p lang="en"><b>PocketDesk</b> (iOS 17 or later) from the <a href="https://apps.apple.com/app/id6835004414">App Store</a>.</p></div>
-      <div class="card"><h3 lang="ja">操作する Mac</h3><h3 lang="en">From another Mac</h3>
-        <p lang="ja"><b>PocketDesk</b> の Mac 版（macOS 12 以降）。<a href="https://apps.apple.com/app/id6835004414?platform=mac">Mac App Store</a> から入れます。</p>
-        <p lang="en"><b>PocketDesk</b> for Mac (macOS 12 or later) from the <a href="https://apps.apple.com/app/id6835004414?platform=mac">Mac App Store</a>.</p></div>
-    </div>
-    <p class="note" lang="ja">Host は Mac 全体の操作を受け取るアプリで、App Store の決まり（サンドボックス）の中では作れないため、App Store の外で配っています。iPhone 版と Mac 版は App Store で 1 つのアプリです。</p>
-    <p class="note" lang="en">Host receives control of the whole Mac, which isn't possible inside the App Store sandbox, so it's distributed outside the App Store. The iPhone and Mac apps are one app on the App Store.</p>
-    <ol class="steps" lang="ja">
-      <li><b>操作したい Mac に PocketDesk Host を入れる</b><span>上のボタンでダウンロードし、zip を開いて「アプリケーション」フォルダに入れて開きます。メニューバーに PocketDesk のアイコンが出ます。</span></li>
-      <li><b>Mac で 2 つの許可をオンにする</b><span>「システム設定」→「プライバシーとセキュリティ」で、「画面収録とシステムオーディオ録音」と「アクセシビリティ」の PocketDesk Host をオンにします（画面を送る・クリックや文字を届けるため）。</span></li>
-      <li><b>iPhone か Mac でペアリング</b><span>メニューバーの PocketDesk →「新しい端末を追加…」を開きます。iPhone は、出てきた QR コードを PocketDesk（<a href="https://apps.apple.com/app/id6835004414">App Store</a>）で読み取ります。Mac から操作するときは、Mac 版の PocketDesk（<a href="https://apps.apple.com/app/id6835004414?platform=mac">Mac App Store</a>）で一覧に出たその Mac の「ペアリング」を押し、両方に出た 6 桁の番号を確かめてから、操作される Mac で「許可」します。次からは 1 回押すだけでつながります。</span></li>
-    </ol>
-    <ol class="steps" lang="en">
-      <li><b>Install PocketDesk Host on the Mac you want to control</b><span>Download it above, unzip it, move it to your Applications folder and open it. A PocketDesk icon appears in the menu bar.</span></li>
-      <li><b>Turn on two permissions on the Mac</b><span>In System Settings &gt; Privacy &amp; Security, turn on PocketDesk Host under "Screen &amp; System Audio Recording" and "Accessibility" (to send the screen and to deliver clicks and typing).</span></li>
-      <li><b>Pair your iPhone or Mac</b><span>Choose PocketDesk &gt; "Add New Device…" in the menu bar. On iPhone, scan the QR code with the PocketDesk app (<a href="https://apps.apple.com/app/id6835004414">App Store</a>). From another Mac, click "Pair" next to that Mac in PocketDesk for Mac (<a href="https://apps.apple.com/app/id6835004414?platform=mac">Mac App Store</a>), check that the 6-digit codes match, then click "Allow" on the Mac being controlled. After that, connecting is one click or tap.</span></li>
-    </ol>
-  </section>
-
-  <section>
-    <div class="split">
-      <div>
-        <h2 lang="ja">触れるだけで、直感的に。</h2>
-        <h2 lang="en">Natural touch controls.</h2>
-        <p lang="ja">触った場所をクリック、1 本指でなぞればスクロール（慣性つき）、長押しで右クリックやドラッグ。Mac の文字の入力欄を触れば、キーボードが自動で出ます。カーソルで細かく動かしたいときはトラックパッドモードに切り替えられます。</p>
-        <p lang="en">Tap where you want to click, swipe with one finger to scroll (with momentum), long-press for right-click or drag. Tap a text field on your Mac and the keyboard appears. Prefer a pointer? Switch to trackpad mode anytime.</p>
-      </div>
-      <img src="img/touch-ja.jpg" alt="操作のしかた" lang="ja">
-      <img src="img/touch-en.jpg" alt="Gesture guide" lang="en">
-    </div>
-  </section>
-
-  <section>
-    <div class="split">
-      <img src="img/why-ja.jpg" alt="Mac がスリープしています、という表示" lang="ja">
-      <img src="img/why-en.jpg" alt="Your Mac is asleep message" lang="en">
-      <div>
-        <h2 lang="ja">つながらない理由が、すぐわかる。</h2>
-        <h2 lang="en">Know why it won't connect.</h2>
-        <p lang="ja">Mac がスリープした、Host が止まっている、別の Wi-Fi にいる、Tailscale がオフ……。理由と次にすることを表示し、Mac が戻れば自動でつなぎ直します。</p>
-        <p lang="en">Your Mac went to sleep, Host isn't running, you're on a different Wi-Fi, Tailscale is off… PocketDesk tells you why and what to do, and reconnects automatically when your Mac is back.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2 lang="ja">安全のために</h2>
-    <h2 lang="en">Built for privacy and security</h2>
-    <div class="grid">
-      <div class="card"><h3 lang="ja">端末ごとの鍵で暗号化</h3><h3 lang="en">Per-device encryption</h3>
-        <p lang="ja">Noise プロトコル（X25519・ChaCha20-Poly1305）で暗号化と相互認証。鍵は各機器のキーチェーンにだけ保存されます。</p>
-        <p lang="en">Encrypted and mutually authenticated with the Noise protocol (X25519, ChaCha20-Poly1305). Keys stay in each device's Keychain.</p></div>
-      <div class="card"><h3 lang="ja">Mac の前で承認</h3><h3 lang="en">Approved at the Mac</h3>
-        <p lang="ja">新しい端末は、Mac に出る QR コードか、両方に出る 6 桁の番号を確かめて許可したものだけ。いつでも取り消せます。</p>
-        <p lang="en">New devices need the QR code shown on the Mac, or a matching 6-digit code approved at the Mac. Revoke access anytime.</p></div>
-      <div class="card"><h3 lang="ja">サーバーを通らない</h3><h3 lang="en">No servers in between</h3>
-        <p lang="ja">画面も操作も、あなたの機器どうしで直接やりとりします。PocketDesk のサーバーを通ることはなく、アプリはデータを集めません。</p>
-        <p lang="en">Your screen and input go directly between your own devices. They never pass through PocketDesk servers, and the app collects no data.</p></div>
-      <div class="card"><h3 lang="ja">操作中はわかる</h3><h3 lang="en">Always visible</h3>
-        <p lang="ja">操作されている間は Mac の画面に表示が出て、その場で切断できます。iPhone 側は Face ID でロックできます。</p>
-        <p lang="en">While connected, the Mac shows who is in control and can disconnect them instantly. The iPhone app can lock with Face ID.</p></div>
-    </div>
-  </section>
-
-  <section id="price">
-    <h2 lang="ja">料金</h2>
-    <h2 lang="en">Pricing</h2>
-    <p class="sub" lang="ja">iPhone・Mac のアプリは無料です。料金がかかるのは、操作される Mac の PocketDesk Host を <b>1 日 30 分より長く</b>使いたいときだけです。</p>
-    <p class="sub" lang="en">The iPhone and Mac apps are free. You only pay if you want to use PocketDesk Host on the Mac you control for <b>more than 30 minutes a day</b>.</p>
-    <div class="plans">
-      <div class="plan">
-        <div class="plan-name" lang="ja">無料</div><div class="plan-name" lang="en">Free</div>
-        <div class="price" lang="ja">0 円</div><div class="price" lang="en">¥0</div>
-        <ul class="checks" lang="ja">
-          <li><b>1 日 30 分まで</b>（その Mac につながっている時間の合計）</li>
-          <li>毎日 0 時に 30 分に戻ります</li>
-          <li>機能はすべて同じ。つなぐ端末は何台でも</li>
-          <li>アカウントの登録・カードは要りません</li>
-        </ul>
-        <ul class="checks" lang="en">
-          <li><b>Up to 30 minutes a day</b> (total time connected to that Mac)</li>
-          <li>Resets to 30 minutes every day at midnight</li>
-          <li>Every feature included. Pair as many devices as you like</li>
-          <li>No account or card needed</li>
-        </ul>
-        <a class="btn" href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip"><span lang="ja">Host をダウンロード</span><span lang="en">Download Host</span></a>
-      </div>
-      <div class="plan best">
-        <div class="badge"><span lang="ja">買い切り</span><span lang="en">One-time</span></div>
-        <div class="plan-name" lang="ja">制限なし</div><div class="plan-name" lang="en">Unlimited</div>
-        <div class="price" lang="ja">3,000 円<small>（税込）</small></div><div class="price" lang="en">¥3,000<small> (JPY)</small></div>
-        <ul class="checks" lang="ja">
-          <li><b>時間の制限なし</b>。何時間でも使えます</li>
-          <li>一度払えばおしまい。月額（サブスク）ではありません</li>
-          <li>キーを登録した Mac に、iPhone・Mac のどこからつないでも</li>
-          <li>カードや Apple Pay で購入。すぐにライセンスキーが出ます</li>
-        </ul>
-        <ul class="checks" lang="en">
-          <li><b>No time limit</b> — use it for hours</li>
-          <li>Pay once. Not a subscription</li>
-          <li>For the Mac you register the key on, from any iPhone or Mac</li>
-          <li>Pay by card or Apple Pay. Your license key appears right away</li>
-        </ul>
-        <a class="btn primary" href="buy.html"><span lang="ja">制限なしを購入する</span><span lang="en">Go Unlimited</span></a>
-      </div>
-    </div>
-    <p class="note" lang="ja">購入はこのサイトでだけできます（App Store のアプリの中では購入できません）。今日の無料の残りは、Mac のメニューバーの PocketDesk Host で見られます。</p>
-    <p class="note" lang="en">You can only buy Unlimited on this website (not inside the App Store apps). See today's remaining free time in PocketDesk Host in your Mac's menu bar.</p>
-  </section>
-
-  <section id="away">
-    <h2 lang="ja">外出先から使うには</h2>
-    <h2 lang="en">Using it away from home</h2>
-    <p lang="ja">家の Wi-Fi では設定なしでつながります。外から使うときは、無料の <a href="https://tailscale.com/download">Tailscale</a> を使います。</p>
-    <p lang="en">On your home Wi-Fi it just works. To connect from anywhere, use the free <a href="https://tailscale.com/download">Tailscale</a>.</p>
-    <ol class="steps" lang="ja" style="margin-top:14px">
-      <li><b>Mac と iPhone の両方に Tailscale を入れる</b><span>同じアカウントでログインします。</span></li>
-      <li><b>家の Wi-Fi で一度 PocketDesk をつなぐ</b><span>Mac の Tailscale のアドレスを自動で覚えます。</span></li>
-      <li><b>外では iPhone の Tailscale をオンにしてつなぐ</b><span>Mac は電源を入れたまま（スリープさせない）にしておきます。</span></li>
-    </ol>
-    <ol class="steps" lang="en" style="margin-top:14px">
-      <li><b>Install Tailscale on both your Mac and iPhone</b><span>Sign in with the same account.</span></li>
-      <li><b>Connect once with PocketDesk on your home Wi-Fi</b><span>PocketDesk remembers your Mac's Tailscale address automatically.</span></li>
-      <li><b>When you're out, turn on Tailscale on your iPhone and connect</b><span>Keep your Mac powered on and awake.</span></li>
-    </ol>
-  </section>
-
-
-  <section>
-    <h2 lang="ja">動作環境</h2>
-    <h2 lang="en">Requirements</h2>
-    <ul class="doc" lang="ja" style="padding-left:22px">
-      <li>操作する iPhone（PocketDesk・App Store）：iOS 17 以降</li>
-      <li>操作する Mac（PocketDesk の Mac 版・Mac App Store）：macOS 12 以降</li>
-      <li>操作される Mac（PocketDesk Host）：macOS 14 以降。Mac 版から使うときは Host 1.0.1 以降</li>
-    </ul>
-    <ul class="doc" lang="en" style="padding-left:22px">
-      <li>Controlling from an iPhone (PocketDesk, App Store): iOS 17 or later</li>
-      <li>Controlling from a Mac (PocketDesk for Mac, Mac App Store): macOS 12 or later</li>
-      <li>Mac being controlled (PocketDesk Host): macOS 14 or later. Host 1.0.1 or later is needed for PocketDesk for Mac</li>
-    </ul>
-  </section>
-
-  <section class="cta-end">
-    <h2 lang="ja">はじめてみる</h2>
-    <h2 lang="en">Get started</h2>
-    <p lang="ja">1 日 30 分まで無料。Mac に Host を入れて、iPhone か Mac でペアリングするだけです。</p>
-    <p lang="en">Free for 30 minutes a day. Install Host on your Mac and pair your iPhone or another Mac.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip">
-        <span lang="ja">Mac 用 PocketDesk Host をダウンロード</span><span lang="en">Download PocketDesk Host for Mac</span>
-      </a>
-      <a class="btn" href="https://apps.apple.com/app/id6835004414">
-        <span lang="ja">iPhone 版を App Store で入手</span><span lang="en">Get the iPhone app on the App Store</span>
-      </a>
-      <a class="btn" href="https://apps.apple.com/app/id6835004414?platform=mac">
-        <span lang="ja">Mac 版を Mac App Store で入手</span><span lang="en">Get the Mac app on the Mac App Store</span>
-      </a>
-    </div>
-    <p class="note" lang="ja">時間を気にせず使うなら <a href="buy.html">制限なし（3,000 円・買い切り）</a></p>
-    <p class="note" lang="en">Want no time limit? <a href="buy.html">Go Unlimited (¥3,000, one-time)</a></p>
-  </section>
-
-  <footer>
-    <nav>
-      <a href="support.html"><span lang="ja">サポート</span><span lang="en">Support</span></a>
-      <a href="privacy.html"><span lang="ja">プライバシーポリシー</span><span lang="en">Privacy Policy</span></a>
-      <a href="https://github.com/Shosuke24/pocketdesk/releases"><span lang="ja">Host のリリース</span><span lang="en">Host releases</span></a>
-      <a href="buy.html"><span lang="ja">制限なしを購入</span><span lang="en">Go Unlimited</span></a>
-      <a href="tokushoho.html" lang="ja">特定商取引法に基づく表記</a>
-    </nav>
-    <div>© 2026 PocketDesk</div>
-  </footer>
-</div>
 <script src="lang.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

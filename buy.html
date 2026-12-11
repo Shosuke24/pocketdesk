@@ -2,12 +2,15 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>制限なしを購入 — PocketDesk</title>
-<meta name="title-ja" content="制限なしを購入 — PocketDesk">
-<meta name="title-en" content="Go Unlimited — PocketDesk">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>購入 — PocketDesk</title>
+<meta name="title-ja" content="購入 — PocketDesk">
+<meta name="title-en" content="Buy — PocketDesk">
 <link rel="icon" href="favicon.png">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+<noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 <link rel="canonical" href="https://pocketdesk.kitto.company/buy.html">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <link rel="alternate" type="text/plain" href="https://pocketdesk.kitto.company/llms.txt" title="llms.txt">
@@ -21,133 +24,129 @@
 </script>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a class="brand" href="./"><img src="img/icon.png" alt=""><span class="grad">PocketDesk</span></a>
-    <div class="langs"><button data-lang="ja">日本語</button> <button data-lang="en">English</button></div>
+<a class="skip" href="#main"><span lang="ja">本文へ</span><span lang="en">Skip to content</span></a>
+
+<nav class="site-nav" aria-label="PocketDesk">
+  <div class="in">
+    <a class="brand" href="./"><img src="img/icon.png" alt=""><span>PocketDesk</span></a>
+    <div class="nav-right">
+      <a class="nav-link" href="./#price"><span lang="ja">料金</span><span lang="en">Pricing</span></a>
+      <a class="nav-link" href="support.html"><span lang="ja">サポート</span><span lang="en">Support</span></a>
+      <span class="langs"><button data-lang="ja">日本語</button><button data-lang="en">English</button></span>
+      <a class="pill" href="buy.html"><span lang="ja">購入</span><span lang="en">Buy</span></a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+  <header class="page-head">
+    <div class="in center">
+      <h1 class="reveal"><span lang="ja">プランを選ぶ。</span><span lang="en">Choose a plan.</span></h1>
+      <p class="lede reveal" lang="ja">アプリは無料、Mac の Host も 1 日 30 分までは無料。時間を気にせず使うなら、どちらかを。</p>
+      <p class="lede reveal" lang="en">The apps are free, and Host on your Mac is free for 30 minutes a day. For no time limit, pick one.</p>
+      <div class="plans two">
+        <div class="plan paid reveal" id="yearly">
+          <h3 lang="ja">年額</h3><h3 lang="en">Yearly</h3>
+          <div class="price" lang="ja">1,500 円<small>/ 年（税込）</small></div><div class="price" lang="en">$10<small>/ year</small></div>
+          <ul lang="ja"><li>時間の制限なし</li><li>1 年ごとに自動で更新</li><li>いつでも解約。次の更新日から請求なし</li></ul>
+          <ul lang="en"><li>No time limit</li><li>Renews automatically every year</li><li>Cancel anytime; no charge from the next renewal</li></ul>
+          <a class="btn primary big" data-checkout data-plan="yearly" data-value="1500" href="https://buy.stripe.com/9B600l6QIgjybBi66Y6oo01"><span lang="ja">年額で購入</span><span lang="en">Buy yearly</span></a>
+        </div>
+        <div class="plan paid reveal" id="lifetime">
+          <h3 lang="ja">買い切り</h3><h3 lang="en">Lifetime</h3>
+          <div class="price" lang="ja">3,000 円<small>（税込）</small></div><div class="price" lang="en">$20<small>one-time</small></div>
+          <ul lang="ja"><li>時間の制限なし</li><li>一度払えば、ずっと</li><li>これまでの「制限なし」のキーもそのまま</li></ul>
+          <ul lang="en"><li>No time limit</li><li>Pay once, keep it</li><li>Existing "Unlimited" keys keep working</li></ul>
+          <a class="btn primary big" data-checkout data-plan="lifetime" data-value="3000" href="https://buy.stripe.com/9B67sNgri0kAgVC66Y6oo02"><span lang="ja">買い切りで購入</span><span lang="en">Buy lifetime</span></a>
+        </div>
+      </div>
+      <p class="secure reveal" lang="ja"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 14 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-5A1.5 1.5 0 0 1 3.5 7H4Zm1.5 0h5V5a2.5 2.5 0 0 0-5 0v2Z"/></svg><span>お支払いは <b>Stripe</b> の決済ページで行います（カード・Apple Pay など）。販売者名は「kitto」と表示されます。カードの番号は PocketDesk には届きません。</span></p>
+      <p class="secure reveal" lang="en"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 14 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-5A1.5 1.5 0 0 1 3.5 7H4Zm1.5 0h5V5a2.5 2.5 0 0 0-5 0v2Z"/></svg><span>You pay on <b>Stripe</b>'s checkout page (card, Apple Pay and more), where the seller is shown as "kitto". Your card number never reaches PocketDesk. Checkout may show the price in another currency, such as Japanese yen, depending on where you are.</span></p>
+    </div>
   </header>
 
-  <main class="buy">
-    <a class="back" href="./"><span lang="ja">← PocketDesk のトップ</span><span lang="en">← PocketDesk home</span></a>
+  <div class="page-body light">
+    <div class="in narrow">
+      <section class="sec center">
+        <h2 class="reveal"><span lang="ja">買って、キーを貼るだけ。</span><span lang="en">Buy, then add the key.</span></h2>
+        <ol class="chain">
+          <li class="reveal"><span class="icon"><svg class="neon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="24" rx="4"/><path d="M6 19h36"/><path class="p" d="M12 29h8"/></svg></span>
+            <b lang="ja">支払う</b><b lang="en">Pay</b>
+            <span lang="ja">Stripe の画面で。</span><span lang="en">On Stripe's page.</span></li>
+          <li class="reveal"><span class="icon"><svg class="neon" viewBox="0 0 48 48" aria-hidden="true"><circle cx="16" cy="24" r="7"/><path d="M23 24h18M35 24v6M40 24v4"/></svg></span>
+            <b lang="ja">キーが出る</b><b lang="en">Get your key</b>
+            <span lang="ja">支払いのあと、すぐに。</span><span lang="en">Right after you pay.</span></li>
+          <li class="reveal"><span class="icon"><svg class="neon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="9" width="36" height="24" rx="3"/><path d="M18 40h12M24 33v7"/><path class="p" d="m18 21 4 4 8-8"/></svg></span>
+            <b lang="ja">Host に登録</b><b lang="en">Add it to Host</b>
+            <span lang="ja">Mac なら「PocketDesk Host で登録する」を押すだけ。</span><span lang="en">On your Mac, just click "Register with PocketDesk Host".</span></li>
+        </ol>
+      </section>
 
-    <div class="buy-top">
-      <div>
-        <h1 lang="ja">PocketDesk Host を<br><span class="grad">制限なし</span>に</h1>
-        <h1 lang="en">Make PocketDesk Host<br><span class="grad">Unlimited</span></h1>
-        <p class="lead" lang="ja">アプリは無料、Mac の Host も 1 日 30 分までは無料です。<b>3,000 円の買い切り</b>で、その Mac の時間の制限がなくなります。</p>
-        <p class="lead" lang="en">The apps are free, and Host on your Mac is free for 30 minutes a day. <b>A one-time ¥3,000</b> removes the time limit on that Mac.</p>
-        <ul class="checks" lang="ja">
-          <li><b>時間の制限なし</b>。何時間でも使えます</li>
-          <li>一度払えばおしまい。月額（サブスク）ではありません</li>
-          <li>キーを登録した Mac に、iPhone・Mac のどこからつないでも</li>
-          <li>機能は無料のときと同じです（時間の制限だけがなくなります）</li>
-        </ul>
-        <ul class="checks" lang="en">
-          <li><b>No time limit</b> — use it for hours</li>
-          <li>Pay once. Not a subscription</li>
-          <li>For the Mac you register the key on, from any iPhone or Mac</li>
-          <li>Same features as the free plan — only the time limit goes away</li>
-        </ul>
-      </div>
-
-      <div class="buybox" id="buy">
-        <div class="buybox-head">
-          <img src="img/icon.png" alt="">
-          <div>
-            <div class="plan-name" lang="ja">PocketDesk Host 制限なし</div>
-            <div class="plan-name" lang="en">PocketDesk Host Unlimited</div>
-            <div class="price" lang="ja">3,000 円<small>（税込）</small></div>
-            <div class="price" lang="en">¥3,000<small> (JPY)</small></div>
-          </div>
+      <section class="sec">
+        <h2 class="reveal"><span lang="ja">よくある質問</span><span lang="en">FAQ</span></h2>
+        <div class="faq reveal" lang="ja">
+          <details><summary>年額と買い切りの違いは？</summary><p>どちらも時間の制限がなくなり、機能は同じです。年額は 1 年ごとに自動で更新され、いつでも解約できます。買い切りは一度だけのお支払いです。</p></details>
+          <details><summary>年額の解約・カードの変更は？</summary><p>Stripe のお客様ポータル（<a href="https://billing.stripe.com/p/login/8x27sN4IAaZe9ta52U6oo00">こちら</a>）で、いつでもできます。解約すると次の更新日から請求されず、その日までは制限なしのまま使えます。日割りの返金はありません。わからないときは <a href="support.html">サポート</a> へ。</p></details>
+          <details><summary>年額が終わったら？</summary><p>Host は無料（1 日 30 分）に戻ります。更新が続いているあいだは、Host がキーを自動で新しくするので、何もしなくて大丈夫です。</p></details>
+          <details><summary>アプリの中で購入できますか？</summary><p>できません。iPhone・Mac のアプリ（App Store）は無料で、購入はこのページでだけできます。キーは、操作される Mac の PocketDesk Host に登録します。</p></details>
+          <details><summary>30 分はどう数えますか？</summary><p>その Mac に端末がつながっている時間の合計です。どの端末からつないでも合わせて数え、Mac の時刻で毎日 0 時に 30 分に戻ります。今日の残りは、Mac のメニューバーの PocketDesk Host で見られます。</p></details>
+          <details><summary>買う前に試せますか？</summary><p>はい。毎日 30 分は無料で、機能もすべて同じです。お使いの環境で動くかを、先に無料でお確かめください。</p></details>
+          <details><summary>iPhone で買ったら？</summary><p>キーのページで、キーをコピーするかメールで自分に送り、Mac の PocketDesk Host の「ライセンスキーを登録…」に貼り付けます。</p></details>
+          <details><summary>キーをなくしたら？</summary><p>購入のあとのページのアドレスを開くと、いつでもキーをもう一度表示できます。わからなくなったときは、購入番号（購入のあとのページに出ます）かお支払いに使ったメールアドレスを添えて、<a href="support.html">サポート</a>へご連絡ください。</p></details>
+          <details><summary>返金はできますか？</summary><p>デジタルの商品のため、購入後の返品・キャンセルはお受けしていません。ただし、正常に動作しないなど当方に原因がある場合は返金します（<a href="tokushoho.html">特定商取引法に基づく表記</a>）。</p></details>
         </div>
-        <a class="btn primary big" data-checkout href="https://buy.stripe.com/8x27sN4IAaZe9ta52U6oo00"><span lang="ja">購入手続きへ進む</span><span lang="en">Continue to checkout</span></a>
-        <p class="secure" lang="ja"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 14 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-5A1.5 1.5 0 0 1 3.5 7H4Zm1.5 0h5V5a2.5 2.5 0 0 0-5 0v2Z"/></svg><span>お支払いは <b>Stripe</b> の決済ページで行います。販売者名は「kitto」と表示されます。カードの番号は PocketDesk には届きません。</span></p>
-        <p class="secure" lang="en"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2h.5A1.5 1.5 0 0 1 14 8.5v5a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 2 13.5v-5A1.5 1.5 0 0 1 3.5 7H4Zm1.5 0h5V5a2.5 2.5 0 0 0-5 0v2Z"/></svg><span>You'll pay on <b>Stripe</b>'s secure checkout page, where the seller is shown as "kitto". Your card number never reaches PocketDesk.</span></p>
-        <p class="pay" lang="ja">クレジットカード・Apple Pay など</p>
-        <p class="pay" lang="en">Credit card, Apple Pay and more. Charged in Japanese yen.</p>
+        <div class="faq reveal" lang="en">
+          <details><summary>Yearly or lifetime?</summary><p>Both remove the time limit and include the same features. Yearly renews automatically each year and can be cancelled anytime. Lifetime is a single payment.</p></details>
+          <details><summary>How do I cancel yearly or change my card?</summary><p>Anytime in Stripe's customer portal (<a href="https://billing.stripe.com/p/login/8x27sN4IAaZe9ta52U6oo00">here</a>). After you cancel, you won't be charged from the next renewal date and keep Unlimited until then. There are no prorated refunds. Need help? See <a href="support.html">support</a>.</p></details>
+          <details><summary>What happens when yearly ends?</summary><p>Host goes back to free (30 minutes a day). While your plan keeps renewing, Host refreshes its key automatically, so there's nothing to do.</p></details>
+          <details><summary>Can I buy it in the app?</summary><p>No. The iPhone and Mac apps on the App Store are free, and plans are only sold on this page. You register the key in PocketDesk Host on the Mac you control.</p></details>
+          <details><summary>How are the 30 minutes counted?</summary><p>It's the total time devices are connected to that Mac, from any device, and it resets every day at midnight (Mac time). You can see what's left today in PocketDesk Host in the menu bar.</p></details>
+          <details><summary>Can I try before buying?</summary><p>Yes. You get 30 free minutes every day with every feature, so please check that it works for you first.</p></details>
+          <details><summary>I bought on my iPhone</summary><p>On the key page, copy the key or email it to yourself, then paste it into "Register License Key…" in PocketDesk Host on your Mac.</p></details>
+          <details><summary>I lost my key</summary><p>Open the address of the page shown after purchase to see your key again anytime. If you can't find it, contact <a href="support.html">support</a> with your purchase number or the email address you paid with.</p></details>
+          <details><summary>Can I get a refund?</summary><p>As a digital product, purchases can't be returned or cancelled. If it doesn't work properly because of a problem on our side, we'll refund you.</p></details>
+        </div>
+        <p class="fine reveal" lang="ja">PocketDesk Host をまだ入れていないときは、先に<a href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip">ダウンロード</a>（無料・macOS 14 以降）して、無料の 30 分でお試しください。</p>
+        <p class="fine reveal" lang="en">Don't have PocketDesk Host yet? <a href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip">Download it</a> (free, macOS 14 or later) and try it free for 30 minutes first.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="in">
+    <div class="foot-cols">
+      <div>
+        <h4>PocketDesk</h4>
+        <a href="./"><span lang="ja">トップ</span><span lang="en">Home</span></a>
+        <a href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip"><span lang="ja">Mac 用 Host をダウンロード</span><span lang="en">Download Host for Mac</span></a>
+        <a href="https://apps.apple.com/app/id6835004414"><span lang="ja">iPhone 版（App Store）</span><span lang="en">iPhone app (App Store)</span></a>
+        <a href="https://apps.apple.com/app/id6835004414?platform=mac"><span lang="ja">Mac 版（Mac App Store）</span><span lang="en">Mac app (Mac App Store)</span></a>
+        <a href="buy.html"><span lang="ja">購入</span><span lang="en">Buy</span></a>
+      </div>
+      <div>
+        <h4 lang="ja">サポート</h4><h4 lang="en">Support</h4>
+        <a href="support.html"><span lang="ja">サポート・よくある質問</span><span lang="en">Support &amp; FAQ</span></a>
+        <a href="https://github.com/Shosuke24/pocketdesk/releases"><span lang="ja">Host のリリース</span><span lang="en">Host releases</span></a>
+        <a href="privacy.html"><span lang="ja">プライバシーポリシー</span><span lang="en">Privacy Policy</span></a>
+        <a href="licenses.txt"><span lang="ja">オープンソースのライセンス</span><span lang="en">Open Source Licenses</span></a>
+        <a href="tokushoho.html" lang="ja">特定商取引法に基づく表記</a>
       </div>
     </div>
+    <div class="foot-base">© 2026 PocketDesk</div>
+  </div>
+</footer>
 
-    <section class="buy-sec">
-      <h2 lang="ja">購入の流れ</h2>
-      <h2 lang="en">How it works</h2>
-      <ol class="flow" lang="ja">
-        <li><b>購入手続き</b><span>Stripe の画面で、メールアドレスとカード（または Apple Pay）を入れて支払います。</span></li>
-        <li><b>ライセンスキーが出る</b><span>支払いが終わるとすぐ、キー（PD1. で始まる文字）のページに移ります。</span></li>
-        <li><b>Mac の Host に登録</b><span>Mac で買ったなら「PocketDesk Host で登録する」を押すだけ。iPhone で買ったら、キーをコピーするかメールで自分に送り、Mac で登録します。</span></li>
-      </ol>
-      <ol class="flow" lang="en">
-        <li><b>Check out</b><span>Enter your email and card (or use Apple Pay) on Stripe's page.</span></li>
-        <li><b>Get your key</b><span>Right after paying, you're taken to a page with your license key (it starts with PD1.).</span></li>
-        <li><b>Register it in Host</b><span>Bought on your Mac? Just click "Register with PocketDesk Host". Bought on your iPhone? Copy the key or email it to yourself, then register it on your Mac.</span></li>
-      </ol>
-    </section>
-
-    <section class="buy-sec">
-      <h2 lang="ja">無料と制限なしの違い</h2>
-      <h2 lang="en">Free vs. Unlimited</h2>
-      <table class="compare" lang="ja">
-        <thead><tr><th></th><th>無料</th><th class="hl">制限なし</th></tr></thead>
-        <tbody>
-          <tr><th>使える時間</th><td>1 日 30 分まで</td><td class="hl"><b>制限なし</b></td></tr>
-          <tr><th>機能</th><td>すべて</td><td class="hl">すべて</td></tr>
-          <tr><th>つなぐ端末</th><td>何台でも</td><td class="hl">何台でも</td></tr>
-          <tr><th>料金</th><td>0 円</td><td class="hl"><b>3,000 円</b>（一度だけ）</td></tr>
-        </tbody>
-      </table>
-      <table class="compare" lang="en">
-        <thead><tr><th></th><th>Free</th><th class="hl">Unlimited</th></tr></thead>
-        <tbody>
-          <tr><th>Time</th><td>30 min a day</td><td class="hl"><b>No limit</b></td></tr>
-          <tr><th>Features</th><td>All</td><td class="hl">All</td></tr>
-          <tr><th>Devices</th><td>Any number</td><td class="hl">Any number</td></tr>
-          <tr><th>Price</th><td>¥0</td><td class="hl"><b>¥3,000</b> once</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="buy-sec">
-      <h2 lang="ja">よくある質問</h2>
-      <h2 lang="en">FAQ</h2>
-      <div lang="ja">
-        <details><summary>月額（サブスク）ですか？</summary><p>いいえ。一度のお支払いだけで、追加の料金はかかりません。</p></details>
-        <details><summary>アプリの中で購入できますか？</summary><p>できません。iPhone・Mac のアプリ（App Store）は無料で、購入はこのページでだけできます。キーは、操作される Mac の PocketDesk Host に登録します。</p></details>
-        <details><summary>30 分はどう数えますか？</summary><p>その Mac に端末がつながっている時間の合計です。どの端末からつないでも合わせて数え、Mac の時刻で毎日 0 時に 30 分に戻ります。今日の残りは、Mac のメニューバーの PocketDesk Host で見られます。</p></details>
-        <details><summary>買う前に試せますか？</summary><p>はい。毎日 30 分は無料で、機能もすべて同じです。お使いの環境で動くかを、先に無料でお確かめください。</p></details>
-        <details><summary>キーをなくしたら？</summary><p>購入のあとのページのアドレスを開くと、いつでもキーをもう一度表示できます。わからなくなったときは、購入番号（購入のあとのページに出ます）かお支払いに使ったメールアドレスを添えて、<a href="support.html">サポート</a>へご連絡ください。</p></details>
-        <details><summary>返金はできますか？</summary><p>デジタルの商品のため、購入後の返品・キャンセルはお受けしていません。ただし、正常に動作しないなど当方に原因がある場合は返金します（<a href="tokushoho.html">特定商取引法に基づく表記</a>）。</p></details>
-      </div>
-      <div lang="en">
-        <details><summary>Is it a subscription?</summary><p>No. You pay once, with no further charges.</p></details>
-        <details><summary>Can I buy it in the app?</summary><p>No. The iPhone and Mac apps on the App Store are free, and Unlimited is only sold on this page. You register the key in PocketDesk Host on the Mac you control.</p></details>
-        <details><summary>How are the 30 minutes counted?</summary><p>It's the total time devices are connected to that Mac, from any device, and it resets every day at midnight (Mac time). You can see what's left today in PocketDesk Host in the menu bar.</p></details>
-        <details><summary>Can I try before buying?</summary><p>Yes. You get 30 free minutes every day with every feature, so please check that it works for you first.</p></details>
-        <details><summary>I lost my key</summary><p>Open the address of the page shown after purchase to see your key again anytime. If you can't find it, contact <a href="support.html">support</a> with your purchase number or the email address you paid with.</p></details>
-      </div>
-    </section>
-
-    <div class="buy-again">
-      <a class="btn primary" data-checkout href="https://buy.stripe.com/8x27sN4IAaZe9ta52U6oo00"><span lang="ja">購入手続きへ進む（3,000 円）</span><span lang="en">Continue to checkout (¥3,000)</span></a>
-      <p class="note" lang="ja">PocketDesk Host をまだ入れていないときは、先に<a href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip">ダウンロード</a>（無料・macOS 14 以降）して無料の 30 分でお試しください。</p>
-      <p class="note" lang="en">Don't have PocketDesk Host yet? <a href="https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip">Download it</a> (free, macOS 14 or later) and try it free for 30 minutes first.</p>
-    </div>
-  </main>
-
-  <footer>
-    <nav>
-      <a href="support.html"><span lang="ja">サポート</span><span lang="en">Support</span></a>
-      <a href="privacy.html"><span lang="ja">プライバシーポリシー</span><span lang="en">Privacy Policy</span></a>
-      <a href="tokushoho.html" lang="ja">特定商取引法に基づく表記</a>
-    </nav>
-    <div>© 2026 PocketDesk</div>
-  </footer>
-</div>
 <script src="lang.js"></script>
+<script src="site.js"></script>
 <script>
-  // 購入ボタンを押した数を見る（Google アナリティクスの begin_checkout）
+  // 購入ボタンを押した数を見る（Google アナリティクスの begin_checkout。プランごとの金額）
   document.querySelectorAll("[data-checkout]").forEach(function (a) {
     a.addEventListener("click", function () {
-      if (window.gtag) gtag("event", "begin_checkout", { currency: "JPY", value: 3000, items: [{ item_name: "PocketDesk Host Unlimited", price: 3000, quantity: 1 }] });
+      var plan = a.getAttribute("data-plan") === "yearly" ? "yearly" : "lifetime";
+      var value = Number(a.getAttribute("data-value")) || 0;
+      var name = plan === "yearly" ? "PocketDesk Host Yearly" : "PocketDesk Host Lifetime";
+      if (window.gtag) gtag("event", "begin_checkout", { currency: "JPY", value: value, items: [{ item_id: plan, item_name: name, price: value, quantity: 1 }] });
     });
   });
 </script>

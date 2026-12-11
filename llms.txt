@@ -1,19 +1,20 @@
 # PocketDesk
 
-> PocketDesk は、iPhone や別の Mac から、いつもの Mac をそのまま操作できるリモート操作アプリです。触った場所をクリック、なぞってスクロール。通信は端末ごとの鍵で暗号化され、ペアリングした機器とだけ、サーバーを通さずに直接つながります。家の Wi-Fi なら設定なしで、外出先からは無料の Tailscale を使ってつなげます。
+> PocketDesk は、iPhone や別の Mac から、いつもの Mac をそのまま操作できるリモート操作アプリです。触った場所をクリック、なぞってスクロール。通信は端末ごとの鍵で暗号化され、ペアリングした機器とだけ、サーバーを通さずに直接つながります。家の Wi-Fi なら設定なしで、外出先からは内蔵の Tailscale でつなげます（Mac の Host とアプリで Tailscale にログインするだけ。Tailscale のアプリやルーターの設定は不要）。
 
 - 提供: kitto（きっと）のワーク事業 — https://kitto.company/
 - 構成: 操作する側のアプリ「PocketDesk」（iPhone 版と Mac 版。App Store では 1 つのアプリ「PocketDesk: リモートデスクトップ」）と、操作される Mac に入れる「PocketDesk Host」（ダウンロードは無料・Apple の公証済み・Developer ID）。Host は Mac 全体の操作を受け取るため App Store の決まり（サンドボックス）の中では作れず、App Store の外（GitHub の Releases）で配っている
-- 動作環境: 操作する iPhone は iOS 17 以降。操作する Mac（PocketDesk の Mac 版）は macOS 12 以降。操作される Mac（PocketDesk Host）は macOS 14 以降（Mac 版から使うときは Host 1.0.1 以降）
-- 料金: アプリは無料。操作される Mac の PocketDesk Host は 1 日 30 分まで無料。買い切りの「制限なし」（3,000 円・公式サイトで購入 https://pocketdesk.kitto.company/buy.html）を Host に登録すると制限なし。月額ではなく一度だけの支払い。購入はサイトだけ（App Store のアプリの中では買えない）
+- 動作環境: 操作する iPhone は iOS 17 以降。操作する Mac（PocketDesk の Mac 版）は macOS 12 以降（外出先からの接続は macOS 13 以降）。操作される Mac（PocketDesk Host）は macOS 14 以降（最新版を使う）
+- 料金: アプリは無料。操作される Mac の PocketDesk Host は 1 日 30 分まで無料。時間の制限をなくすには、公式サイト（https://pocketdesk.kitto.company/buy.html）で「年額プラン」（1,500 円 / 年・英語圏では $10 / 年・自動更新・いつでも解約でき次の更新日から請求なし）か「買い切り」（3,000 円・$20・一度だけの支払い）を購入し、ライセンスキーを Host に登録する。年額のキーは更新が続くあいだ Host が自動で新しくする。購入はサイトだけ（App Store のアプリの中では買えない）
 - 入手: iPhone 版は App Store（https://apps.apple.com/jp/app/id6835004414）。Mac 版は Mac App Store（https://apps.apple.com/jp/app/id6835004414?platform=mac）。PocketDesk Host は公式サイトからダウンロード（https://github.com/Shosuke24/pocketdesk/releases/latest/download/PocketDesk-Host.zip・リリースの一覧は https://github.com/Shosuke24/pocketdesk/releases）
 - 公式サイト: https://pocketdesk.kitto.company/（日本語・英語）
 - お問い合わせ: GitHub の Issues（https://github.com/Shosuke24/pocketdesk/issues）、または pocketdesk@kitto.company
 
 ## ページ
 
-- [トップ](https://pocketdesk.kitto.company/): どの機器に何を入れるか、はじめかた、操作のしかた、安全のしくみ、外出先から使う方法、動作環境
-- [サポート](https://pocketdesk.kitto.company/support.html): よくある質問（つながらない・画面が映らない・操作が届かない・Mac から Mac を操作する・Host の入手先 など）
+- [トップ](https://pocketdesk.kitto.company/): しくみ、見どころ、操作のしかた、外出先から（Tailscale 内蔵）、安全のしくみ、料金、はじめかた、動作環境
+- [購入](https://pocketdesk.kitto.company/buy.html): 年額プランと買い切りの購入、購入の流れ、よくある質問
+- [サポート](https://pocketdesk.kitto.company/support.html): よくある質問（つながらない・外出先から使う・画面が映らない・操作が届かない・ジェスチャーの一覧・年額プランの解約・Mac から Mac を操作する・Host の入手先 など）
 - [プライバシーポリシー](https://pocketdesk.kitto.company/privacy.html): 集める情報（なし）と通信のしくみ
 
 ## はじめかた
@@ -27,7 +28,7 @@
 - 触った場所をクリック、1 本指でなぞればスクロール（慣性つき）、長押しで右クリックやドラッグ。カーソルで細かく動かしたいときはトラックパッドモード
 - Mac の文字の入力欄を触ると、iPhone のキーボードが自動で出る
 - つながらない理由（Mac がスリープした、Host が止まっている、別の Wi-Fi にいる、Tailscale がオフ など）と次にすることを表示し、Mac が戻れば自動でつなぎ直す
-- 外出先から: Mac と iPhone の両方に Tailscale を入れて同じアカウントでログインし、家の Wi-Fi で一度つなげば、外でも iPhone の Tailscale をオンにしてつなげる（Mac は電源を入れたまま、スリープさせない）
+- 外出先から: Tailscale を内蔵。Mac の PocketDesk Host のメニューとアプリ（iPhone・Mac 版）の設定で、同じ Tailscale のアカウントでログインすれば外からつながる（Tailscale のアプリ・ルーターの設定は不要。Tailscale のアカウントは必要で、無料の Personal プランは個人向け。Mac は電源を入れたまま、スリープさせない）。Tailscale のアプリを使い「アドレスで追加」に Mac の 100.x.x.x を入れる今までの方法も使える
 
 ## 安全のしくみ
 
@@ -38,16 +39,17 @@
 
 ## よくある質問
 
-- Mac につながりません — Mac で PocketDesk Host が動いているか（メニューバーにアイコンがあるか）、Mac がスリープしていないか、同じ Wi-Fi にいるかを確かめる。外出先からは Tailscale が必要。
+- Mac につながりません — Mac で PocketDesk Host が動いているか（メニューバーにアイコンがあるか）、Mac がスリープしていないか、同じ Wi-Fi にいるかを確かめる。外出先からは Host とアプリで Tailscale にログインする。
 - 画面が映らない・真っ暗です — 「プライバシーとセキュリティ」→「画面収録とシステムオーディオ録音」で PocketDesk Host をオンにし、聞かれたら「終了して再度開く」を選ぶ。
 - 見えるのにクリックや文字入力が届きません — 「プライバシーとセキュリティ」→「アクセシビリティ」で PocketDesk Host をオンにする。
 - Mac を再起動したらつながらなくなりました — メニューバーの PocketDesk で「ログイン時に起動」をオンにしておく。
 - なくした端末からの接続を止めたい — Mac のメニューバーの PocketDesk で、その端末の許可を取り消す。すべての端末をまとめて止めるときは「セキュリティをリセット…」。
-- Mac から別の Mac を操作できますか？ — できます。操作する Mac に Mac 版の PocketDesk（Mac App Store・macOS 12 以降）を、操作される Mac に PocketDesk Host（1.0.1 以降）を入れ、6 桁の番号を確かめてペアリングする。
+- Mac から別の Mac を操作できますか？ — できます。操作する Mac に Mac 版の PocketDesk（Mac App Store・macOS 12 以降）を、操作される Mac に PocketDesk Host（最新版）を入れ、6 桁の番号を確かめてペアリングする。
 - PocketDesk Host は App Store にありますか？ — ありません。Mac 全体の操作を受け取るため App Store の決まり（サンドボックス）の中では作れず、GitHub の Releases で配っている（Apple の公証済み）。App Store にあるのは操作する側の PocketDesk（iPhone 版・Mac 版で 1 つのアプリ）。
 - Windows の PC は操作できますか？ — 操作される側は Mac（PocketDesk Host・macOS 14 以降）です。
-- 無料で使えますか？ — アプリは無料で、操作される Mac ごとに 1 日 30 分まで無料で使えます。時間を気にせず使うには、公式サイトで買い切りの「制限なし」（3,000 円）を購入して PocketDesk Host に登録します。
+- 無料で使えますか？ — アプリは無料で、操作される Mac ごとに 1 日 30 分まで無料で使えます。時間を気にせず使うには、公式サイトで年額プラン（1,500 円 / 年）か買い切り（3,000 円）を購入して PocketDesk Host に登録します。
+- 年額プランを解約するには？ — Stripe のお客様ポータルでいつでも解約できる。次の更新日から請求されず、その日までは制限なしのまま。日割りの返金はない。期限が過ぎると Host は無料（1 日 30 分）に戻る。
 
 ## English summary
 
-PocketDesk lets you control your Mac from your iPhone or from another Mac, just as if you were in front of it: tap to click, swipe to scroll, long-press for right-click or drag, with an optional trackpad mode. Install the notarized PocketDesk Host (free download) on the Mac (macOS 14 or later), allow Screen Recording and Accessibility, and pair your iPhone (iOS 17 or later) by scanning a QR code, or pair another Mac running PocketDesk for Mac (macOS 12 or later, Mac App Store) by confirming a 6-digit code. Host is distributed outside the App Store (GitHub Releases) because it needs to control the whole Mac, which the App Store sandbox doesn't allow; the iPhone and Mac apps are one app on the App Store. Connections are encrypted and mutually authenticated with the Noise protocol (X25519, ChaCha20-Poly1305) using per-device keys, go directly between your own devices with no PocketDesk servers, and the developer collects no data. It works on your home Wi-Fi without setup; use the free Tailscale to connect from anywhere. The apps are free; PocketDesk Host is free for 30 minutes a day per Mac, and a one-time ¥3,000 "Unlimited" license from the website (https://pocketdesk.kitto.company/buy.html) removes the limit. iPhone app: https://apps.apple.com/jp/app/id6835004414 — Mac app: https://apps.apple.com/jp/app/id6835004414?platform=mac — PocketDesk Host: https://github.com/Shosuke24/pocketdesk/releases/latest — Website: https://pocketdesk.kitto.company/ — Made by kitto (https://kitto.company/).
+PocketDesk lets you control your Mac from your iPhone or from another Mac, just as if you were in front of it: tap to click, swipe to scroll, long-press for right-click or drag, with an optional trackpad mode. Install the notarized PocketDesk Host (free download) on the Mac (macOS 14 or later), allow Screen Recording and Accessibility, and pair your iPhone (iOS 17 or later) by scanning a QR code, or pair another Mac running PocketDesk for Mac (macOS 12 or later, Mac App Store) by confirming a 6-digit code. Host is distributed outside the App Store (GitHub Releases) because it needs to control the whole Mac, which the App Store sandbox doesn't allow; the iPhone and Mac apps are one app on the App Store. Connections are encrypted and mutually authenticated with the Noise protocol (X25519, ChaCha20-Poly1305) using per-device keys, go directly between your own devices with no PocketDesk servers, and the developer collects no data. It works on your home Wi-Fi without setup, and Tailscale is built in: sign in to Tailscale in Host on your Mac and in the app to connect from anywhere, with no Tailscale app or router setup (a Tailscale account is required; connecting from away on PocketDesk for Mac needs macOS 13 or later). The apps are free; PocketDesk Host is free for 30 minutes a day per Mac. To remove the limit, buy a yearly plan ($10 / ¥1,500 a year, renews automatically, cancel anytime) or a lifetime license ($20 / ¥3,000, one-time) on the website (https://pocketdesk.kitto.company/buy.html) and register the key in Host. iPhone app: https://apps.apple.com/jp/app/id6835004414 — Mac app: https://apps.apple.com/jp/app/id6835004414?platform=mac — PocketDesk Host: https://github.com/Shosuke24/pocketdesk/releases/latest — Website: https://pocketdesk.kitto.company/ — Made by kitto (https://kitto.company/).
