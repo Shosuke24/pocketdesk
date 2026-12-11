@@ -313,3 +313,12 @@ table.law td { color: #2c2c30; }
 .secure b { color: var(--ink); }
 /* Host の札から来たプラン（buy.html?plan=…） */
 .plan.picked { box-shadow: 0 0 0 2px var(--cyan-l), 0 18px 50px rgba(10, 166, 201, 0.18); }
+
+/* kitto のほかのアプリ（フッターの 3 列目） */
+.foot-cols { grid-template-columns: minmax(0, 220px) minmax(0, 220px) minmax(0, 1fr); }
+.foot-apps h4 a { display: inline; padding: 0; color: inherit !important; }
+.foot-apps b { font-weight: 500; color: var(--ink); }
+.foot-apps a { line-height: 1.55; padding: 5px 0; word-break: auto-phrase; }
+.foot-apps a b, .foot-apps a span span { display: block; }
+.foot-apps a span span { color: var(--mute); font-size: 12px; text-wrap: pretty; }
+@media (max-width: 600px) { .foot-cols { grid-template-columns: 1fr 1fr; } .foot-apps { grid-column: 1 / -1; } }
